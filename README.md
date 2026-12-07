@@ -1,0 +1,1 @@
+Projeto SENAI para entregar até o dia 17 DEZ 26. Trabalho feito em conjunto com o G Santos. Intendencia's Club será um restaurante virtual, com cardápios, artes, e será implantado tudo o que foi visto em aula.
