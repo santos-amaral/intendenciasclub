@@ -8,14 +8,78 @@
   <!-- Bootstrap 5 CSS (CDN) -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
   
+  <!-- Bootstrap Icons (CDN) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  
   <!-- Seu CSS personalizado -->
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <div class="container mt-4">
-    <h1 class="text-primary">Intendencia's Club</h1>
-    <p class="lead">Estrutura inicial e Bootstrap 5 carregados com sucesso.</p>
-  </div>
+
+  <!-- NAVBAR RESPONSIVA -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top shadow-sm">
+    <div class="container">
+      <a class="navbar-brand fw-bold text-warning" href="#">
+        <i class="bi bi-shop me-2"></i>Intendencia's Club
+      </a>
+      
+      <!-- Botão Hambúrguer (Mobile) -->
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Alternar navegação">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      
+      <!-- Links e Botão do Carrinho -->
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-3">
+          <li class="nav-item">
+            <a class="nav-link active" href="#inicio">Início</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#cardapio">Cardápio</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#contato">Contato</a>
+          </li>
+          <li class="nav-item mt-2 mt-lg-0">
+            <button class="btn btn-warning fw-semibold position-relative" type="button" data-bs-toggle="offcanvas" data-bs-target="#carrinhoOffcanvas">
+              <i class="bi bi-cart3 me-1"></i> Carrinho
+              <span id="contador-carrinho" class="badge rounded-pill bg-danger ms-1">0</span>
+            </button>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- BANNER HERO -->
+  <header id="inicio" class="hero-banner text-white d-flex align-items-center">
+    <div class="container py-5">
+      <div class="row align-items-center">
+        <div class="col-lg-7 text-center text-lg-start">
+          <span class="badge bg-warning text-dark fw-bold mb-2 px-3 py-2">ABERTO PARA PEDIDOS</span>
+          <h1 class="display-4 fw-bold mb-3">O rancho reforçado que você respeita.</h1>
+          <p class="lead mb-4 text-light">
+            Hambúrgueres artesanais, prensados clássicos, porções e bebidas geladas preparados na hora no <strong>Intendencia's Club</strong>.
+          </p>
+          <div class="d-grid gap-2 d-sm-flex justify-content-sm-center justify-content-lg-start">
+            <a href="#cardapio" class="btn btn-warning btn-lg px-4 fw-bold">
+              Ver Cardápio
+            </a>
+            <a href="#contato" class="btn btn-outline-light btn-lg px-4">
+              Localização e Horários
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Espaço reservado para as próximas branches -->
+  <main class="container my-5">
+    <section id="cardapio" class="py-4 text-center text-muted border rounded bg-white">
+      <p class="mb-0">Área do Cardápio (será implementada na branch <code>feat/catalogo-lanches</code>)</p>
+    </section>
+  </main>
 
   <!-- Bootstrap 5 JS Bundle com Popper (CDN) -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
