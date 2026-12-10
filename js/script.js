@@ -1,1 +1,1 @@
-
+console.log("Intendencia's Club: script inicializado com sucesso!");
