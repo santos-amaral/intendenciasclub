@@ -74,10 +74,24 @@
     </div>
   </header>
 
-  <!-- Espaço reservado para as próximas branches -->
+ <!-- SEÇÃO DO CARDÁPIO -->
   <main class="container my-5">
-    <section id="cardapio" class="py-4 text-center text-muted border rounded bg-white">
-      <p class="mb-0">Área do Cardápio (será implementada na branch <code>feat/catalogo-lanches</code>)</p>
+    <section id="cardapio" class="pt-3">
+      <div class="text-center mb-4">
+        <h2 class="fw-bold">Nosso Cardápio</h2>
+        <p class="text-muted">Escolha sua categoria e monte seu pedido</p>
+      </div>
+
+      <!-- Filtros de Categoria -->
+      <div class="d-flex justify-content-center flex-wrap gap-2 mb-4" id="filtros-categoria">
+        <button type="button" class="btn btn-warning fw-semibold active" data-categoria="todos">Todos</button>
+        <button type="button" class="btn btn-outline-dark" data-categoria="hamburguer">Hambúrgueres</button>
+        <button type="button" class="btn btn-outline-dark" data-categoria="prensado">Prensados</button>
+        <button type="button" class="btn btn-outline-dark" data-categoria="bebida">Bebidas</button>
+      </div>
+
+      <!-- Grid onde os cards serão injetados via JavaScript -->
+      <div class="row g-4" id="lista-produtos"></div>
     </section>
   </main>
 
