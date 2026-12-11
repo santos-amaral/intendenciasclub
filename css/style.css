@@ -1,0 +1,379 @@
+/* ===== Identidade: rancho de quartel (verde-oliva, cáqui, mostarda) ===== */
+:root {
+  --oliva-escuro: #2E3A23;
+  --oliva: #4F5D34;
+  --caqui: #C8B88A;
+  --campo: #E8EBE1;
+  --mostarda: #E3A21A;
+  --mostarda-escura: #C98A0C;
+  --carvao: #1D211A;
+  --linha: #CDD2C0;
+  --texto-apoio: #565C4B;
+
+  --fonte-estencil: "Saira Stencil One", "Barlow Condensed", sans-serif;
+  --fonte-titulo: "Barlow Condensed", "Arial Narrow", sans-serif;
+
+  --bs-body-font-family: "Barlow", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --bs-body-bg: var(--campo);
+  --bs-body-color: var(--carvao);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Compensa a navbar fixa ao pular para uma seção */
+[id] {
+  scroll-margin-top: 5rem;
+}
+
+h1, h2, h3, h4, h5 {
+  font-family: var(--fonte-titulo);
+  font-weight: 700;
+}
+
+/* ===== Foco visível no teclado ===== */
+a:focus-visible,
+.btn:focus-visible,
+.navbar-toggler:focus-visible {
+  outline: 3px solid var(--mostarda);
+  outline-offset: 2px;
+  box-shadow: none;
+}
+
+/* ===== Botões (sobrescreve as cores do Bootstrap) ===== */
+.btn-warning {
+  --bs-btn-color: var(--carvao);
+  --bs-btn-bg: var(--mostarda);
+  --bs-btn-border-color: var(--mostarda);
+  --bs-btn-hover-color: var(--carvao);
+  --bs-btn-hover-bg: var(--mostarda-escura);
+  --bs-btn-hover-border-color: var(--mostarda-escura);
+  --bs-btn-active-color: var(--carvao);
+  --bs-btn-active-bg: var(--mostarda-escura);
+  --bs-btn-active-border-color: var(--mostarda-escura);
+}
+
+.btn-outline-dark {
+  --bs-btn-color: var(--oliva-escuro);
+  --bs-btn-border-color: #9AA287;
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: var(--oliva-escuro);
+  --bs-btn-hover-border-color: var(--oliva-escuro);
+  --bs-btn-active-color: #fff;
+  --bs-btn-active-bg: var(--carvao);
+  --bs-btn-active-border-color: var(--carvao);
+}
+
+.btn-rancho {
+  --bs-btn-color: #fff;
+  --bs-btn-bg: var(--oliva-escuro);
+  --bs-btn-border-color: var(--oliva-escuro);
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: var(--oliva);
+  --bs-btn-hover-border-color: var(--oliva);
+  --bs-btn-active-color: #fff;
+  --bs-btn-active-bg: var(--carvao);
+  --bs-btn-active-border-color: var(--carvao);
+  font-weight: 600;
+}
+
+/* ===== Navbar ===== */
+.navbar-rancho {
+  background-color: var(--oliva-escuro);
+  border-bottom: 3px solid var(--mostarda);
+}
+
+.marca {
+  font-family: var(--fonte-estencil);
+  font-size: 1.5rem;
+  color: var(--mostarda);
+  letter-spacing: 0.02em;
+}
+
+.marca:hover,
+.marca:focus {
+  color: #F0B73A;
+}
+
+/* ===== Hero ===== */
+.hero-banner {
+  background:
+    linear-gradient(100deg, rgba(29, 33, 26, 0.96) 0%, rgba(46, 58, 35, 0.86) 50%, rgba(46, 58, 35, 0.35) 100%),
+    url('https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+  min-height: 78vh;
+}
+
+.status-aberto {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 0.9rem;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: #F3EEDC;
+}
+
+.status-aberto::before {
+  content: "";
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: #8BD17C;
+}
+
+.hero-titulo {
+  font-family: var(--fonte-estencil);
+  font-weight: 400;
+  font-size: clamp(2.75rem, 7vw, 5.5rem);
+  line-height: 0.95;
+  color: #F3EEDC;
+  text-wrap: balance;
+}
+
+.hero-texto {
+  max-width: 34rem;
+  font-size: 1.2rem;
+  line-height: 1.55;
+  color: #D9DCCF;
+}
+
+.hero-texto strong {
+  color: #fff;
+}
+
+/* Única animação da página: a entrada do hero */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-banner .entrada {
+    opacity: 0;
+    animation: entrar 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+  }
+
+  .hero-banner .entrada:nth-child(2) { animation-delay: 0.1s; }
+  .hero-banner .entrada:nth-child(3) { animation-delay: 0.2s; }
+  .hero-banner .entrada:nth-child(4) { animation-delay: 0.3s; }
+}
+
+@keyframes entrar {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ===== Cardápio ===== */
+.titulo-secao {
+  font-size: clamp(2rem, 4vw, 2.75rem);
+  line-height: 1.05;
+  margin-bottom: 0.25rem;
+}
+
+.texto-apoio {
+  color: var(--texto-apoio);
+  font-size: 1.05rem;
+}
+
+.card-produto {
+  --bs-card-border-color: var(--linha);
+  --bs-card-border-radius: 0.75rem;
+  overflow: hidden;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card-produto:hover {
+  border-color: var(--oliva);
+  box-shadow: 0 0 0 1px var(--oliva);
+}
+
+.card-produto img {
+  height: 210px;
+  object-fit: cover;
+}
+
+.card-produto .card-title {
+  font-size: 1.4rem;
+  line-height: 1.1;
+}
+
+.card-produto .card-text {
+  color: var(--texto-apoio);
+  line-height: 1.5;
+}
+
+.preco {
+  flex-shrink: 0;
+  padding: 0.15rem 0.6rem;
+  border-radius: 0.35rem;
+  background: var(--mostarda);
+  color: var(--carvao);
+  font-family: var(--fonte-titulo);
+  font-weight: 700;
+  font-size: 1.15rem;
+  white-space: nowrap;
+}
+
+/* ===== Carrinho (painel lateral) ===== */
+.carrinho {
+  --bs-offcanvas-bg: var(--campo);
+}
+
+.carrinho .offcanvas-header {
+  background-color: var(--oliva-escuro);
+  color: #F3EEDC;
+  border-bottom: 3px solid var(--mostarda);
+}
+
+.carrinho .offcanvas-title {
+  font-size: 1.75rem;
+}
+
+.carrinho .btn-close {
+  filter: invert(1) grayscale(1) brightness(2);
+}
+
+.item-carrinho {
+  display: flex;
+  gap: 0.85rem;
+  padding: 0.9rem 0;
+  border-bottom: 1px solid var(--linha);
+}
+
+.item-carrinho-foto {
+  width: 64px;
+  height: 64px;
+  border-radius: 0.5rem;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.item-carrinho-nome {
+  font-size: 1.15rem;
+  line-height: 1.15;
+  margin: 0;
+}
+
+.item-carrinho-remover {
+  padding: 0 0.25rem;
+  color: var(--texto-apoio);
+  line-height: 1;
+}
+
+.item-carrinho-remover:hover {
+  color: #A2321F;
+}
+
+.quantidade {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid #9AA287;
+  border-radius: 999px;
+  background: #fff;
+}
+
+.quantidade button {
+  width: 2rem;
+  height: 2rem;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--oliva-escuro);
+}
+
+.quantidade button:hover {
+  background: var(--campo);
+}
+
+.quantidade button:focus-visible {
+  outline: 3px solid var(--mostarda);
+  outline-offset: 1px;
+}
+
+.quantidade span {
+  min-width: 1.75rem;
+  text-align: center;
+  font-weight: 600;
+}
+
+.carrinho-rodape {
+  border-top: 2px solid var(--oliva-escuro);
+  padding-top: 1rem;
+  margin-top: 1rem;
+}
+
+.carrinho-total {
+  font-family: var(--fonte-titulo);
+  font-size: 1.75rem;
+}
+
+.carrinho-aviso {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  padding: 1rem;
+  margin-bottom: 1rem;
+  border-radius: 0.75rem;
+  background: #DDE8D2;
+  color: var(--oliva-escuro);
+  font-weight: 600;
+}
+
+.carrinho-aviso .bi {
+  font-size: 1.5rem;
+  color: #3F7A2E;
+}
+
+/* ===== Localização e horários ===== */
+.secao-contato {
+  background-color: var(--oliva-escuro);
+  color: #E4E6DA;
+}
+
+.secao-contato .titulo-secao {
+  color: #F3EEDC;
+}
+
+.info-contato {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+}
+
+.info-contato .bi {
+  font-size: 1.6rem;
+  color: var(--mostarda);
+  line-height: 1;
+}
+
+.info-contato h3 {
+  font-size: 1.3rem;
+  color: #fff;
+  margin-bottom: 0.25rem;
+}
+
+.info-contato p {
+  margin: 0;
+  line-height: 1.5;
+}
+
+.rodape {
+  background-color: var(--carvao);
+  color: #A9AE9C;
+  font-size: 0.9rem;
+}
+
+/* ===== Celular ===== */
+@media (max-width: 767.98px) {
+  .hero-banner {
+    background:
+      linear-gradient(rgba(29, 33, 26, 0.88), rgba(29, 33, 26, 0.92)),
+      url('https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=900&q=80') center/cover no-repeat;
+    min-height: 70vh;
+  }
+}

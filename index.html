@@ -10,18 +10,21 @@
   
   <!-- Bootstrap Icons (CDN) -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-  
+
+  <!-- Google Fonts: Saira Stencil (marca), Barlow Condensed (títulos), Barlow (texto) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&family=Saira+Stencil+One&display=swap" rel="stylesheet">
+
   <!-- Seu CSS personalizado -->
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
   <!-- NAVBAR RESPONSIVA -->
-  <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top shadow-sm">
+  <nav class="navbar navbar-expand-lg navbar-dark navbar-rancho sticky-top">
     <div class="container">
-      <a class="navbar-brand fw-bold text-warning" href="#">
-        <i class="bi bi-shop me-2"></i>Intendencia's Club
-      </a>
+      <a class="navbar-brand marca" href="#inicio">Intendencia's Club</a>
       
       <!-- Botão Hambúrguer (Mobile) -->
       <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Alternar navegação">
@@ -41,8 +44,8 @@
             <a class="nav-link" href="#contato">Contato</a>
           </li>
           <li class="nav-item mt-2 mt-lg-0">
-            <button class="btn btn-warning fw-semibold position-relative" type="button" data-bs-toggle="offcanvas" data-bs-target="#carrinhoOffcanvas">
-              <i class="bi bi-cart3 me-1"></i> Carrinho
+            <button id="btn-carrinho" class="btn btn-warning fw-semibold position-relative" type="button" data-bs-toggle="offcanvas" data-bs-target="#carrinhoOffcanvas" aria-controls="carrinhoOffcanvas" aria-label="Abrir carrinho, 0 itens">
+              <i class="bi bi-cart3 me-1" aria-hidden="true"></i> Carrinho
               <span id="contador-carrinho" class="badge rounded-pill bg-danger ms-1">0</span>
             </button>
           </li>
@@ -55,18 +58,18 @@
   <header id="inicio" class="hero-banner text-white d-flex align-items-center">
     <div class="container py-5">
       <div class="row align-items-center">
-        <div class="col-lg-7 text-center text-lg-start">
-          <span class="badge bg-warning text-dark fw-bold mb-2 px-3 py-2">ABERTO PARA PEDIDOS</span>
-          <h1 class="display-4 fw-bold mb-3">O rancho reforçado que você respeita.</h1>
-          <p class="lead mb-4 text-light">
+        <div class="col-lg-8">
+          <span class="status-aberto mb-4 entrada">Aberto para pedidos</span>
+          <h1 class="hero-titulo mb-4 entrada">O rancho reforçado que você respeita.</h1>
+          <p class="hero-texto mb-4 entrada">
             Hambúrgueres artesanais, prensados clássicos, porções e bebidas geladas preparados na hora no <strong>Intendencia's Club</strong>.
           </p>
-          <div class="d-grid gap-2 d-sm-flex justify-content-sm-center justify-content-lg-start">
+          <div class="d-grid gap-2 d-sm-flex entrada">
             <a href="#cardapio" class="btn btn-warning btn-lg px-4 fw-bold">
-              Ver Cardápio
+              Ver cardápio
             </a>
             <a href="#contato" class="btn btn-outline-light btn-lg px-4">
-              Localização e Horários
+              Localização e horários
             </a>
           </div>
         </div>
@@ -77,23 +80,91 @@
  <!-- SEÇÃO DO CARDÁPIO -->
   <main class="container my-5">
     <section id="cardapio" class="pt-3">
-      <div class="text-center mb-4">
-        <h2 class="fw-bold">Nosso Cardápio</h2>
-        <p class="text-muted">Escolha sua categoria e monte seu pedido</p>
-      </div>
+      <div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-end gap-3 mb-4">
+        <div>
+          <h2 class="titulo-secao">Nosso cardápio</h2>
+          <p class="texto-apoio mb-0">Escolha a categoria e monte seu pedido.</p>
+        </div>
 
-      <!-- Filtros de Categoria -->
-      <div class="d-flex justify-content-center flex-wrap gap-2 mb-4" id="filtros-categoria">
-        <button type="button" class="btn btn-warning fw-semibold active" data-categoria="todos">Todos</button>
-        <button type="button" class="btn btn-outline-dark" data-categoria="hamburguer">Hambúrgueres</button>
-        <button type="button" class="btn btn-outline-dark" data-categoria="prensado">Prensados</button>
-        <button type="button" class="btn btn-outline-dark" data-categoria="bebida">Bebidas</button>
+        <!-- Filtros de Categoria -->
+        <div class="d-flex flex-wrap gap-2" id="filtros-categoria" role="group" aria-label="Filtrar cardápio por categoria">
+          <button type="button" class="btn btn-warning fw-semibold active rounded-pill px-3" data-categoria="todos" aria-pressed="true">Todos</button>
+          <button type="button" class="btn btn-outline-dark rounded-pill px-3" data-categoria="hamburguer" aria-pressed="false">Hambúrgueres</button>
+          <button type="button" class="btn btn-outline-dark rounded-pill px-3" data-categoria="prensado" aria-pressed="false">Prensados</button>
+          <button type="button" class="btn btn-outline-dark rounded-pill px-3" data-categoria="bebida" aria-pressed="false">Bebidas</button>
+        </div>
       </div>
 
       <!-- Grid onde os cards serão injetados via JavaScript -->
       <div class="row g-4" id="lista-produtos"></div>
     </section>
   </main>
+
+  <!-- LOCALIZAÇÃO E HORÁRIOS -->
+  <section id="contato" class="secao-contato">
+    <div class="container py-5">
+      <h2 class="titulo-secao mb-4">Localização e horários</h2>
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="info-contato">
+            <i class="bi bi-geo-alt" aria-hidden="true"></i>
+            <div>
+              <h3>Endereço</h3>
+              <p>Rua da Intendência, 120<br>Centro</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="info-contato">
+            <i class="bi bi-clock" aria-hidden="true"></i>
+            <div>
+              <h3>Horário</h3>
+              <p>Terça a domingo<br>18h às 23h30</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="info-contato">
+            <i class="bi bi-whatsapp" aria-hidden="true"></i>
+            <div>
+              <h3>Pedidos</h3>
+              <p>WhatsApp (00) 00000-0000<br>Retirada no balcão ou entrega</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CARRINHO (painel lateral) -->
+  <div class="offcanvas offcanvas-end carrinho" tabindex="-1" id="carrinhoOffcanvas" aria-labelledby="carrinhoTitulo">
+    <div class="offcanvas-header">
+      <h2 class="offcanvas-title" id="carrinhoTitulo">Seu pedido</h2>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Fechar carrinho"></button>
+    </div>
+    <div class="offcanvas-body d-flex flex-column">
+      <div id="carrinho-confirmado" class="carrinho-aviso d-none" role="status">
+        <i class="bi bi-check-circle-fill" aria-hidden="true"></i>
+        <p class="mb-0">Pedido enviado para a cozinha. Obrigado!</p>
+      </div>
+      <p id="carrinho-vazio" class="texto-apoio">Seu pedido está vazio. Escolha um lanche no cardápio para começar.</p>
+      <ul id="carrinho-itens" class="list-unstyled mb-0 flex-grow-1"></ul>
+      <div id="carrinho-rodape" class="carrinho-rodape d-none">
+        <div class="d-flex justify-content-between align-items-baseline mb-3">
+          <span class="fw-semibold">Total</span>
+          <strong id="carrinho-total" class="carrinho-total">R$ 0,00</strong>
+        </div>
+        <button type="button" id="btn-finalizar" class="btn btn-warning btn-lg w-100 fw-semibold">Finalizar pedido</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="rodape">
+    <div class="container d-flex flex-column flex-md-row justify-content-between gap-1 py-3">
+      <span>© 2026 Intendencia's Club</span>
+      <span>Projeto acadêmico do SENAI</span>
+    </div>
+  </footer>
 
   <!-- Bootstrap 5 JS Bundle com Popper (CDN) -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
