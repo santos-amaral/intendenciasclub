@@ -375,6 +375,35 @@ document.addEventListener("keydown", evento => {
   if (evento.key === "Escape") limparFocoCards();
 });
 
+// ===== Aberto ou fechado agora (terça a domingo, 18h às 23h30) =====
+const HORARIO = { abre: 18 * 60, fecha: 23 * 60 + 30, diaFechado: 1 }; // 1 = segunda-feira
+
+function statusDaLoja(agora = new Date()) {
+  const dia = agora.getDay();
+  const minutos = agora.getHours() * 60 + agora.getMinutes();
+  const abreHoje = dia !== HORARIO.diaFechado;
+
+  if (abreHoje && minutos >= HORARIO.abre && minutos < HORARIO.fecha) {
+    return { aberto: true, texto: "Aberto agora, até 23h30" };
+  }
+  if (abreHoje && minutos < HORARIO.abre) {
+    return { aberto: false, texto: "Fechado agora. Abrimos hoje às 18h" };
+  }
+
+  const amanha = (dia + 1) % 7;
+  const quando = amanha === HORARIO.diaFechado ? "terça" : "amanhã";
+  return { aberto: false, texto: `Fechado agora. Abrimos ${quando} às 18h` };
+}
+
+function atualizarStatusLoja() {
+  const statusEl = document.getElementById("status-loja");
+  const { aberto, texto } = statusDaLoja();
+  statusEl.textContent = texto;
+  statusEl.classList.toggle("fechado", !aberto);
+}
+
 // Inicializa o cardápio e o carrinho ao carregar a página
 renderizarCardapio();
 renderizarCarrinho();
+atualizarStatusLoja();
+setInterval(atualizarStatusLoja, 60 * 1000);

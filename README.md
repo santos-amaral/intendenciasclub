@@ -8,3 +8,4 @@ Sistema web para visualização de cardápio e realização de pedidos de lanche
 - `index.html`: Estrutura principal da página.
 - `css/style.css`: Estilização e layout responsivo.
 - `js/script.js`: Lógica do catálogo e carrinho de compras.
+- `js/animacoes.js`: Animações e efeitos de rolagem com GSAP (desligados para quem pede menos movimento no sistema).
