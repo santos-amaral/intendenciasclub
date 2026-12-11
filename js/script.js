@@ -70,16 +70,16 @@ function renderizarCardapio(categoriaSelecionada = "todos") {
     col.className = "col-12 col-md-6 col-lg-4";
 
     col.innerHTML = `
-      <div class="card h-100 shadow-sm border-0 card-produto">
-        <img src="${produto.imagem}" class="card-img-top" alt="${produto.nome}">
-        <div class="card-body d-flex flex-column">
-          <div class="d-flex justify-content-between align-items-start mb-2">
-            <h5 class="card-title fw-bold mb-0">${produto.nome}</h5>
-            <span class="badge bg-dark text-warning fs-6">${formatarMoeda(produto.preco)}</span>
+      <div class="card h-100 card-produto">
+        <img src="${produto.imagem}" class="card-img-top" alt="${produto.nome}" loading="lazy">
+        <div class="card-body d-flex flex-column p-4">
+          <div class="d-flex justify-content-between align-items-start gap-3 mb-2">
+            <h3 class="card-title mb-0">${produto.nome}</h3>
+            <span class="preco">${formatarMoeda(produto.preco)}</span>
           </div>
-          <p class="card-text text-muted small flex-grow-1">${produto.descricao}</p>
-          <button class="btn btn-warning w-100 fw-semibold mt-3" onclick="adicionarAoPedido(${produto.id})">
-            <i class="bi bi-plus-circle me-1"></i> Adicionar ao pedido
+          <p class="card-text flex-grow-1">${produto.descricao}</p>
+          <button class="btn btn-rancho w-100 mt-2" onclick="adicionarAoPedido(${produto.id})">
+            <i class="bi bi-plus-lg me-1" aria-hidden="true"></i> Adicionar ao pedido
           </button>
         </div>
       </div>
@@ -101,10 +101,12 @@ botoesFiltro.forEach(botao => {
     botoesFiltro.forEach(btn => {
       btn.classList.remove("btn-warning", "fw-semibold", "active");
       btn.classList.add("btn-outline-dark");
+      btn.setAttribute("aria-pressed", "false");
     });
 
     botao.classList.remove("btn-outline-dark");
     botao.classList.add("btn-warning", "fw-semibold", "active");
+    botao.setAttribute("aria-pressed", "true");
 
     const categoria = botao.getAttribute("data-categoria");
     renderizarCardapio(categoria);
