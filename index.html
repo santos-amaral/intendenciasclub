@@ -44,8 +44,8 @@
             <a class="nav-link" href="#contato">Contato</a>
           </li>
           <li class="nav-item mt-2 mt-lg-0">
-            <button class="btn btn-warning fw-semibold position-relative" type="button" data-bs-toggle="offcanvas" data-bs-target="#carrinhoOffcanvas">
-              <i class="bi bi-cart3 me-1"></i> Carrinho
+            <button id="btn-carrinho" class="btn btn-warning fw-semibold position-relative" type="button" data-bs-toggle="offcanvas" data-bs-target="#carrinhoOffcanvas" aria-controls="carrinhoOffcanvas" aria-label="Abrir carrinho, 0 itens">
+              <i class="bi bi-cart3 me-1" aria-hidden="true"></i> Carrinho
               <span id="contador-carrinho" class="badge rounded-pill bg-danger ms-1">0</span>
             </button>
           </li>
@@ -135,6 +135,29 @@
       </div>
     </div>
   </section>
+
+  <!-- CARRINHO (painel lateral) -->
+  <div class="offcanvas offcanvas-end carrinho" tabindex="-1" id="carrinhoOffcanvas" aria-labelledby="carrinhoTitulo">
+    <div class="offcanvas-header">
+      <h2 class="offcanvas-title" id="carrinhoTitulo">Seu pedido</h2>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Fechar carrinho"></button>
+    </div>
+    <div class="offcanvas-body d-flex flex-column">
+      <div id="carrinho-confirmado" class="carrinho-aviso d-none" role="status">
+        <i class="bi bi-check-circle-fill" aria-hidden="true"></i>
+        <p class="mb-0">Pedido enviado para a cozinha. Obrigado!</p>
+      </div>
+      <p id="carrinho-vazio" class="texto-apoio">Seu pedido está vazio. Escolha um lanche no cardápio para começar.</p>
+      <ul id="carrinho-itens" class="list-unstyled mb-0 flex-grow-1"></ul>
+      <div id="carrinho-rodape" class="carrinho-rodape d-none">
+        <div class="d-flex justify-content-between align-items-baseline mb-3">
+          <span class="fw-semibold">Total</span>
+          <strong id="carrinho-total" class="carrinho-total">R$ 0,00</strong>
+        </div>
+        <button type="button" id="btn-finalizar" class="btn btn-warning btn-lg w-100 fw-semibold">Finalizar pedido</button>
+      </div>
+    </div>
+  </div>
 
   <footer class="rodape">
     <div class="container d-flex flex-column flex-md-row justify-content-between gap-1 py-3">

@@ -219,6 +219,116 @@ a:focus-visible,
   white-space: nowrap;
 }
 
+/* ===== Carrinho (painel lateral) ===== */
+.carrinho {
+  --bs-offcanvas-bg: var(--campo);
+}
+
+.carrinho .offcanvas-header {
+  background-color: var(--oliva-escuro);
+  color: #F3EEDC;
+  border-bottom: 3px solid var(--mostarda);
+}
+
+.carrinho .offcanvas-title {
+  font-size: 1.75rem;
+}
+
+.carrinho .btn-close {
+  filter: invert(1) grayscale(1) brightness(2);
+}
+
+.item-carrinho {
+  display: flex;
+  gap: 0.85rem;
+  padding: 0.9rem 0;
+  border-bottom: 1px solid var(--linha);
+}
+
+.item-carrinho-foto {
+  width: 64px;
+  height: 64px;
+  border-radius: 0.5rem;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.item-carrinho-nome {
+  font-size: 1.15rem;
+  line-height: 1.15;
+  margin: 0;
+}
+
+.item-carrinho-remover {
+  padding: 0 0.25rem;
+  color: var(--texto-apoio);
+  line-height: 1;
+}
+
+.item-carrinho-remover:hover {
+  color: #A2321F;
+}
+
+.quantidade {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid #9AA287;
+  border-radius: 999px;
+  background: #fff;
+}
+
+.quantidade button {
+  width: 2rem;
+  height: 2rem;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--oliva-escuro);
+}
+
+.quantidade button:hover {
+  background: var(--campo);
+}
+
+.quantidade button:focus-visible {
+  outline: 3px solid var(--mostarda);
+  outline-offset: 1px;
+}
+
+.quantidade span {
+  min-width: 1.75rem;
+  text-align: center;
+  font-weight: 600;
+}
+
+.carrinho-rodape {
+  border-top: 2px solid var(--oliva-escuro);
+  padding-top: 1rem;
+  margin-top: 1rem;
+}
+
+.carrinho-total {
+  font-family: var(--fonte-titulo);
+  font-size: 1.75rem;
+}
+
+.carrinho-aviso {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  padding: 1rem;
+  margin-bottom: 1rem;
+  border-radius: 0.75rem;
+  background: #DDE8D2;
+  color: var(--oliva-escuro);
+  font-weight: 600;
+}
+
+.carrinho-aviso .bi {
+  font-size: 1.5rem;
+  color: #3F7A2E;
+}
+
 /* ===== Localização e horários ===== */
 .secao-contato {
   background-color: var(--oliva-escuro);
