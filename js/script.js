@@ -5,6 +5,7 @@ const produtos = [
     categoria: "hamburguer",
     preco: 24.90,
     descricao: "Pão brioche, hambúrguer artesanal 160g, queijo prato, alface, tomate e maionese da casa.",
+    ingredientes: ["Pão brioche selado na manteiga", "Hambúrguer bovino artesanal 160g", "2 fatias de queijo prato", "Alface americana crocante", "Tomate italiano fatiado", "Maionese temperada da casa"],
     imagem: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=600&q=80"
   },
   {
@@ -13,6 +14,7 @@ const produtos = [
     categoria: "hamburguer",
     preco: 32.50,
     descricao: "Dois burgers 140g, cheddar cremoso, tiras de bacon crocante e cebola caramelizada.",
+    ingredientes: ["Pão australiano escuro", "2 hambúrgueres bovinos 140g", "Creme de queijo cheddar", "Tiras de bacon defumado crocante", "Cebola caramelizada no shoyu", "Molho barbecue rústico"],
     imagem: "https://images.unsplash.com/photo-1553979459-d2229ba7433b?auto=format&fit=crop&w=600&q=80"
   },
   {
@@ -21,6 +23,7 @@ const produtos = [
     categoria: "prensado",
     preco: 22.00,
     descricao: "Pão cervejinha prensado, bife acebolado, queijo mussarela, presunto, ovo, milho e batata palha.",
+    ingredientes: ["Pão cervejinha prensado na chapa", "Bife de alcatra acebolado", "Queijo mussarela derretido", "Presunto cozido", "Ovo frito na chapa", "Milho verde, ervilha e batata palha"],
     imagem: "https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&w=600&q=80"
   },
   {
@@ -29,6 +32,7 @@ const produtos = [
     categoria: "prensado",
     preco: 20.50,
     descricao: "Frango desfiado temperado, requeijão cremoso, queijo mussarela, tomate e orégano no pão prensado.",
+    ingredientes: ["Pão cervejinha prensado", "Peito de frango desfiado e temperado", "Requeijão cremoso tipo Catupiry", "Queijo mussarela", "Tomate picado com orégano", "Batata palha extra fina"],
     imagem: "https://images.unsplash.com/photo-1509722747041-616f39b57569?auto=format&fit=crop&w=600&q=80"
   },
   {
@@ -37,6 +41,7 @@ const produtos = [
     categoria: "bebida",
     preco: 6.00,
     descricao: "Coca-Cola, Guaraná Antarctica ou Sprite bem gelados.",
+    ingredientes: ["Lata 350ml servida entre 2°C e 4°C", "Opções: Coca-Cola, Guaraná ou Sprite", "Acompanha copo com gelo e limão (opcional)"],
     imagem: "https://images.unsplash.com/photo-1622483767028-3f66f32aef97?auto=format&fit=crop&w=600&q=80"
   },
   {
@@ -45,6 +50,7 @@ const produtos = [
     categoria: "bebida",
     preco: 9.50,
     descricao: "Suco natural espremido na hora, servido com gelo.",
+    ingredientes: ["100% suco de laranja pera natural", "Espremido na hora sem conservantes", "Sem adição de açúcar (açúcar ou adoçante à parte)", "Servido com cubos de gelo"],
     imagem: "https://images.unsplash.com/photo-1613478223719-2ab802602423?auto=format&fit=crop&w=600&q=80"
   }
 ];
@@ -76,6 +82,7 @@ function formatarMoeda(valor) {
 
 function renderizarCardapio(categoriaSelecionada = "todos") {
   listaProdutosEl.innerHTML = "";
+  listaProdutosEl.classList.remove("tem-foco");
 
   const filtrados = categoriaSelecionada === "todos"
     ? produtos
@@ -85,16 +92,30 @@ function renderizarCardapio(categoriaSelecionada = "todos") {
     const col = document.createElement("div");
     col.className = "col-12 col-md-6 col-lg-4";
 
+    const listaIngredientesHTML = produto.ingredientes
+      .map(ingrediente => `<li>${ingrediente}</li>`)
+      .join("");
+
     col.innerHTML = `
-      <div class="card h-100 card-produto">
-        <img src="${produto.imagem}" class="card-img-top" alt="${produto.nome}" loading="lazy">
+      <div class="card h-100 card-produto" tabindex="0" aria-expanded="false">
+        <div class="card-img-wrapper">
+          <img src="${produto.imagem}" class="card-img-top" alt="${produto.nome}" loading="lazy">
+        </div>
+        <div class="ingredientes-box">
+          <div class="ingredientes-conteudo">
+            <p class="ingredientes-titulo"><i class="bi bi-list-check me-1" aria-hidden="true"></i>Ingredientes completos</p>
+            <ul class="ingredientes-lista">
+              ${listaIngredientesHTML}
+            </ul>
+          </div>
+        </div>
         <div class="card-body d-flex flex-column p-4">
           <div class="d-flex justify-content-between align-items-start gap-3 mb-2">
             <h3 class="card-title mb-0">${produto.nome}</h3>
             <span class="preco">${formatarMoeda(produto.preco)}</span>
           </div>
           <p class="card-text flex-grow-1">${produto.descricao}</p>
-          <button class="btn btn-rancho w-100 mt-2" onclick="adicionarAoPedido(${produto.id}, this)">
+          <button type="button" class="btn btn-rancho w-100 mt-2" onclick="adicionarAoPedido(${produto.id}, this)">
             <i class="bi bi-plus-lg me-1" aria-hidden="true"></i> Adicionar ao pedido
           </button>
         </div>
@@ -302,6 +323,56 @@ botoesFiltro.forEach(botao => {
     const categoria = botao.getAttribute("data-categoria");
     renderizarCardapio(categoria);
   });
+});
+
+// ===== Foco e expansão de ingredientes ao clicar no card =====
+function limparFocoCards() {
+  listaProdutosEl.classList.remove("tem-foco");
+  document.querySelectorAll(".card-produto.ativo").forEach(card => {
+    card.classList.remove("ativo");
+    card.setAttribute("aria-expanded", "false");
+  });
+}
+
+function alternarFocoCard(cardSelecionado) {
+  const jaEstavaAtivo = cardSelecionado.classList.contains("ativo");
+  limparFocoCards();
+
+  if (!jaEstavaAtivo) {
+    cardSelecionado.classList.add("ativo");
+    cardSelecionado.setAttribute("aria-expanded", "true");
+    listaProdutosEl.classList.add("tem-foco");
+  }
+}
+
+listaProdutosEl.addEventListener("click", evento => {
+  // Evita abrir/fechar os ingredientes quando o usuário clicar no botão "Adicionar ao pedido"
+  if (evento.target.closest("button")) return;
+
+  const card = evento.target.closest(".card-produto");
+  if (card) alternarFocoCard(card);
+});
+
+// Suporte para abrir via teclado (Enter ou Espaço) e fechar com Escape
+listaProdutosEl.addEventListener("keydown", evento => {
+  if (evento.target.closest("button")) return;
+  if (evento.key === "Enter" || evento.key === " ") {
+    const card = evento.target.closest(".card-produto");
+    if (card) {
+      evento.preventDefault();
+      alternarFocoCard(card);
+    }
+  }
+});
+
+document.addEventListener("click", evento => {
+  if (!evento.target.closest(".card-produto")) {
+    limparFocoCards();
+  }
+});
+
+document.addEventListener("keydown", evento => {
+  if (evento.key === "Escape") limparFocoCards();
 });
 
 // Inicializa o cardápio e o carrinho ao carregar a página
