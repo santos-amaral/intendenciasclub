@@ -389,3 +389,96 @@ a:focus-visible,
   border-color: var(--oliva-escuro);
   box-shadow: 0 0 0 0.2rem rgba(227, 162, 26, 0.35);
 }
+
+/* ===== Animação de Foco e Ingredientes no Cardápio ===== */
+.card-produto {
+  --bs-card-border-color: var(--linha);
+  --bs-card-border-radius: 0.75rem;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.3s ease, opacity 0.3s ease, filter 0.3s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.card-produto:hover {
+  border-color: var(--oliva);
+  box-shadow: 0 0 0 1px var(--oliva);
+}
+
+/* Moldura para a foto expandir sem estourar o card */
+.card-img-wrapper {
+  overflow: hidden;
+  height: 210px;
+}
+
+.card-produto img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* Quando um item está selecionado: ofusca todos os outros */
+#lista-produtos.tem-foco .card-produto:not(.ativo) {
+  opacity: 0.42;
+  filter: blur(1.5px) grayscale(25%);
+  transform: scale(0.98);
+}
+
+/* Destaque e expansão da foto no card selecionado */
+.card-produto.ativo {
+  border-color: var(--mostarda);
+  box-shadow: 0 12px 28px rgba(29, 33, 26, 0.22);
+  transform: translateY(-4px);
+}
+
+.card-produto.ativo img {
+  transform: scale(1.1);
+}
+
+/* Gaveta animada de ingredientes abaixo da foto */
+.ingredientes-box {
+  display: grid;
+  grid-template-rows: 0fr;
+  background-color: #F4F6EF;
+  border-bottom: 0 solid var(--linha);
+  transition: grid-template-rows 0.35s ease, border-bottom-width 0.35s ease;
+}
+
+.card-produto.ativo .ingredientes-box {
+  grid-template-rows: 1fr;
+  border-bottom-width: 1px;
+}
+
+.ingredientes-conteudo {
+  overflow: hidden;
+  padding: 0 1.5rem;
+  opacity: 0;
+  transition: padding 0.35s ease, opacity 0.25s ease;
+}
+
+.card-produto.ativo .ingredientes-conteudo {
+  padding: 1rem 1.5rem;
+  opacity: 1;
+}
+
+.ingredientes-titulo {
+  font-family: var(--fonte-titulo);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--oliva-escuro);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  margin-bottom: 0.4rem;
+}
+
+.ingredientes-lista {
+  margin: 0;
+  padding-left: 1.15rem;
+  font-size: 0.92rem;
+  color: var(--carvao);
+  line-height: 1.45;
+}
+
+.ingredientes-lista li::marker {
+  color: var(--mostarda-escura);
+}
