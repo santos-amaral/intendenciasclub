@@ -21,6 +21,9 @@
 </head>
 <body>
 
+  <!-- Barra de progresso da rolagem -->
+  <div class="barra-progresso" aria-hidden="true"></div>
+
   <!-- NAVBAR RESPONSIVA -->
   <nav class="navbar navbar-expand-lg navbar-dark navbar-rancho sticky-top">
     <div class="container">
@@ -56,10 +59,11 @@
 
   <!-- BANNER HERO -->
   <header id="inicio" class="hero-banner text-white d-flex align-items-center">
-    <div class="container py-5">
+    <div class="hero-fundo" aria-hidden="true"></div>
+    <div class="container py-5 hero-conteudo">
       <div class="row align-items-center">
         <div class="col-lg-8">
-          <span class="status-aberto mb-4 entrada">Aberto para pedidos</span>
+          <span id="status-loja" class="status-aberto mb-4 entrada">Aberto para pedidos</span>
           <h1 class="hero-titulo mb-4 entrada">O rancho reforçado que você respeita.</h1>
           <p class="hero-texto mb-4 entrada">
             Hambúrgueres artesanais, prensados clássicos, porções e bebidas geladas preparados na hora no <strong>Intendencia's Club</strong>.
@@ -77,8 +81,22 @@
     </div>
   </header>
 
+  <!-- FAIXA (desliza conforme a rolagem) -->
+  <div class="faixa" aria-hidden="true">
+    <div class="faixa-trilho">
+      <span>Hambúrguer artesanal</span><i class="bi bi-star-fill"></i>
+      <span>Prensado na chapa</span><i class="bi bi-star-fill"></i>
+      <span>Bebida gelada</span><i class="bi bi-star-fill"></i>
+      <span>Rancho reforçado</span><i class="bi bi-star-fill"></i>
+      <span>Hambúrguer artesanal</span><i class="bi bi-star-fill"></i>
+      <span>Prensado na chapa</span><i class="bi bi-star-fill"></i>
+      <span>Bebida gelada</span><i class="bi bi-star-fill"></i>
+      <span>Rancho reforçado</span><i class="bi bi-star-fill"></i>
+    </div>
+  </div>
+
  <!-- SEÇÃO DO CARDÁPIO -->
-  <main class="container my-5">
+  <main class="container secao-cardapio">
     <section id="cardapio" class="pt-3">
       <div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-end gap-3 mb-4">
         <div>
@@ -99,6 +117,32 @@
       <div class="row g-4" id="lista-produtos"></div>
     </section>
   </main>
+
+  <!-- COMO PEDIR (passo a passo) -->
+  <section class="secao-passos" aria-labelledby="titulo-passos">
+    <div class="container">
+      <h2 id="titulo-passos" class="titulo-secao">Como pedir</h2>
+      <p class="texto-apoio mb-5">Do cardápio ao seu WhatsApp em menos de um minuto.</p>
+
+      <ol class="passos">
+        <li class="passo">
+          <span class="passo-numero" aria-hidden="true">1</span>
+          <h3>Escolha os lanches</h3>
+          <p>Toque num card para ver os ingredientes e adicione o que quiser ao pedido.</p>
+        </li>
+        <li class="passo">
+          <span class="passo-numero" aria-hidden="true">2</span>
+          <h3>Confira o carrinho</h3>
+          <p>Ajuste as quantidades, diga seu nome e escolha retirada ou entrega.</p>
+        </li>
+        <li class="passo">
+          <span class="passo-numero" aria-hidden="true">3</span>
+          <h3>Envie pelo WhatsApp</h3>
+          <p>O resumo do pedido já vai escrito. É só mandar e aguardar o rancho.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
 
   <!-- LOCALIZAÇÃO E HORÁRIOS -->
   <section id="contato" class="secao-contato">
@@ -201,7 +245,13 @@
   <!-- Bootstrap 5 JS Bundle com Popper (CDN) -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
   
+  <!-- GSAP: animações e efeitos de rolagem (CDN) -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js" integrity="sha384-3vCAhD+a3BOliP3QqjQINn6ZWiZxoqu0WFxX5ZQZgqekDZuSb1mJBrrLMmu94H8f" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js" integrity="sha384-H2WL1iy/jKQQ7MTHU2hskZKNHTYWWD/KgKE1vCNnaWY8An2ESTh23KN/fTp8XS3j" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/SplitText.min.js" integrity="sha384-e98MX/fxZrUXA/6T+aCptryLfHgR2FpEmWxDbbPloHT0Qg79dEXKdLJ/iwD2lzxs" crossorigin="anonymous"></script>
+
   <!-- Seu JavaScript personalizado -->
   <script src="js/script.js"></script>
+  <script src="js/animacoes.js"></script>
 </body>
 </html>
