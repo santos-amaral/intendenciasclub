@@ -136,7 +136,7 @@
     </div>
   </section>
 
-  <!-- CARRINHO (painel lateral) -->
+<!-- CARRINHO (painel lateral) -->
   <div class="offcanvas offcanvas-end carrinho" tabindex="-1" id="carrinhoOffcanvas" aria-labelledby="carrinhoTitulo">
     <div class="offcanvas-header">
       <h2 class="offcanvas-title" id="carrinhoTitulo">Seu pedido</h2>
@@ -145,17 +145,49 @@
     <div class="offcanvas-body d-flex flex-column">
       <div id="carrinho-confirmado" class="carrinho-aviso d-none" role="status">
         <i class="bi bi-check-circle-fill" aria-hidden="true"></i>
-        <p class="mb-0">Pedido enviado para a cozinha. Obrigado!</p>
+        <p class="mb-0">Pedido enviado! Confira o resumo aberto no WhatsApp.</p>
       </div>
       <p id="carrinho-vazio" class="texto-apoio">Seu pedido está vazio. Escolha um lanche no cardápio para começar.</p>
       <ul id="carrinho-itens" class="list-unstyled mb-0 flex-grow-1"></ul>
-      <div id="carrinho-rodape" class="carrinho-rodape d-none">
+
+      <form id="form-checkout" class="carrinho-rodape d-none" novalidate>
+        <div class="mb-2">
+          <label for="cliente-nome" class="form-label small fw-semibold mb-1">Seu nome</label>
+          <input type="text" id="cliente-nome" class="form-control form-control-sm" placeholder="Ex: Sd Silva" required>
+        </div>
+
+        <div class="row g-2 mb-2">
+          <div class="col-6">
+            <label for="cliente-entrega" class="form-label small fw-semibold mb-1">Recebimento</label>
+            <select id="cliente-entrega" class="form-select form-select-sm">
+              <option value="Retirada no balcão">Retirada no balcão</option>
+              <option value="Entrega">Entrega</option>
+            </select>
+          </div>
+          <div class="col-6">
+            <label for="cliente-pagamento" class="form-label small fw-semibold mb-1">Pagamento</label>
+            <select id="cliente-pagamento" class="form-select form-select-sm">
+              <option value="Pix">Pix</option>
+              <option value="Cartão">Cartão</option>
+              <option value="Dinheiro">Dinheiro</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="grupo-endereco" class="mb-3 d-none">
+          <label for="cliente-endereco" class="form-label small fw-semibold mb-1">Endereço para entrega</label>
+          <input type="text" id="cliente-endereco" class="form-control form-control-sm" placeholder="Rua, número e complemento">
+        </div>
+
         <div class="d-flex justify-content-between align-items-baseline mb-3">
           <span class="fw-semibold">Total</span>
           <strong id="carrinho-total" class="carrinho-total">R$ 0,00</strong>
         </div>
-        <button type="button" id="btn-finalizar" class="btn btn-warning btn-lg w-100 fw-semibold">Finalizar pedido</button>
-      </div>
+
+        <button type="submit" id="btn-finalizar" class="btn btn-warning btn-lg w-100 fw-semibold">
+          <i class="bi bi-whatsapp me-1" aria-hidden="true"></i> Enviar pedido
+        </button>
+      </form>
     </div>
   </div>
 

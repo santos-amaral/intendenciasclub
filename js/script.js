@@ -55,11 +55,16 @@ const contadorCarrinhoEl = document.getElementById("contador-carrinho");
 const botaoCarrinhoEl = document.getElementById("btn-carrinho");
 const carrinhoItensEl = document.getElementById("carrinho-itens");
 const carrinhoVazioEl = document.getElementById("carrinho-vazio");
-const carrinhoRodapeEl = document.getElementById("carrinho-rodape");
 const carrinhoTotalEl = document.getElementById("carrinho-total");
 const carrinhoConfirmadoEl = document.getElementById("carrinho-confirmado");
-const botaoFinalizarEl = document.getElementById("btn-finalizar");
+const formCheckoutEl = document.getElementById("form-checkout");
+const clienteNomeEl = document.getElementById("cliente-nome");
+const clienteEntregaEl = document.getElementById("cliente-entrega");
+const clientePagamentoEl = document.getElementById("cliente-pagamento");
+const grupoEnderecoEl = document.getElementById("grupo-endereco");
+const clienteEnderecoEl = document.getElementById("cliente-endereco");
 
+const WHATSAPP_LOJA = "5551999999999"; // DDI + DDD + número da lanchonete
 const CHAVE_CARRINHO = "intendencia-carrinho";
 
 // Carrinho: lista de { id, quantidade }. Fica salvo no navegador (localStorage).
@@ -171,7 +176,7 @@ function renderizarCarrinho() {
   botaoCarrinhoEl.setAttribute("aria-label", `Abrir carrinho, ${totalItens} ${totalItens === 1 ? "item" : "itens"}`);
 
   carrinhoVazioEl.classList.toggle("d-none", carrinho.length > 0);
-  carrinhoRodapeEl.classList.toggle("d-none", carrinho.length === 0);
+  formCheckoutEl.classList.toggle("d-none", carrinho.length === 0);
   carrinhoTotalEl.textContent = formatarMoeda(totalValor);
 
   carrinhoItensEl.innerHTML = carrinho.map(item => {
@@ -217,11 +222,55 @@ carrinhoItensEl.addEventListener("click", evento => {
   if (acao === "remover") removerDoPedido(id);
 });
 
-botaoFinalizarEl.addEventListener("click", () => {
+// Mostra ou esconde o campo de endereço conforme o tipo de recebimento
+clienteEntregaEl.addEventListener("change", () => {
+  const precisaEndereco = clienteEntregaEl.value === "Entrega";
+  grupoEnderecoEl.classList.toggle("d-none", !precisaEndereco);
+  clienteEnderecoEl.required = precisaEndereco;
+  if (!precisaEndereco) clienteEnderecoEl.classList.remove("is-invalid");
+});
+
+// Valida os dados, monta o resumo e abre o WhatsApp
+formCheckoutEl.addEventListener("submit", evento => {
+  evento.preventDefault();
   if (carrinho.length === 0) return;
+
+  const nome = clienteNomeEl.value.trim();
+  const entrega = clienteEntregaEl.value;
+  const pagamento = clientePagamentoEl.value;
+  const endereco = clienteEnderecoEl.value.trim();
+
+  clienteNomeEl.classList.toggle("is-invalid", !nome);
+  clienteEnderecoEl.classList.toggle("is-invalid", entrega === "Entrega" && !endereco);
+
+  if (!nome || (entrega === "Entrega" && !endereco)) return;
+
+  const linhasItens = carrinho.map(item => {
+    const p = buscarProduto(item.id);
+    return `• ${item.quantidade}x ${p.nome} (${formatarMoeda(p.preco * item.quantidade)})`;
+  }).join("\n");
+
+  const totalValor = carrinho.reduce((soma, item) => soma + buscarProduto(item.id).preco * item.quantidade, 0);
+
+  const mensagem = [
+    `*Novo Pedido - Intendencia's Club*`,
+    `*Cliente:* ${nome}`,
+    `*Recebimento:* ${entrega}${entrega === "Entrega" ? ` (${endereco})` : ""}`,
+    `*Pagamento:* ${pagamento}`,
+    ``,
+    `*Itens:*`,
+    linhasItens,
+    ``,
+    `*Total:* ${formatarMoeda(totalValor)}`
+  ].join("\n");
+
+  const urlWhatsApp = `https://wa.me/${WHATSAPP_LOJA}?text=${encodeURIComponent(mensagem)}`;
+  window.open(urlWhatsApp, "_blank", "noopener");
 
   carrinho = [];
   salvarCarrinho();
+  formCheckoutEl.reset();
+  grupoEnderecoEl.classList.add("d-none");
   renderizarCarrinho();
   carrinhoVazioEl.classList.add("d-none");
   carrinhoConfirmadoEl.classList.remove("d-none");

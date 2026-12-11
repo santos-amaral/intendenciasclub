@@ -377,3 +377,15 @@ a:focus-visible,
     min-height: 70vh;
   }
 }
+
+/* ===== Formulário de Checkout ===== */
+.carrinho .form-control,
+.carrinho .form-select {
+  border-color: #9AA287;
+}
+
+.carrinho .form-control:focus,
+.carrinho .form-select:focus {
+  border-color: var(--oliva-escuro);
+  box-shadow: 0 0 0 0.2rem rgba(227, 162, 26, 0.35);
+}
