@@ -8,6 +8,10 @@
 
   gsap.registerPlugin(ScrollTrigger, SplitText);
 
+  // No celular, a barra de endereço some/aparece ao rolar e muda a altura da tela;
+  // sem isto o ScrollTrigger recalcularia tudo a cada vez (causa travadas na rolagem)
+  ScrollTrigger.config({ ignoreMobileResize: true });
+
   // ----- Vale para todos (não é movimento decorativo) -----
 
   // Navbar mais fina e com sombra depois de rolar um pouco
@@ -28,20 +32,22 @@
   const mm = gsap.matchMedia();
 
   mm.add("(prefers-reduced-motion: no-preference)", () => {
-    // 1. Entrada do topo: o título é "carimbado" letra por letra
-    const titulo = new SplitText(".hero-titulo", { type: "words,chars" });
+    // 1. Entrada do topo: o título é "carimbado" palavra por palavra
+    // (palavras em vez de letras: 6 peças animadas em vez de 37, bem mais leve no carregamento)
+    const titulo = new SplitText(".hero-titulo", { type: "words" });
 
     gsap.timeline({ defaults: { ease: "power3.out" } })
       .from(".hero-fundo", { scale: 1.15, duration: 1.8, ease: "power2.out" }, 0)
       .from("#status-loja", { autoAlpha: 0, y: 12, duration: 0.5 }, 0.15)
-      .from(titulo.chars, {
+      .from(titulo.words, {
         autoAlpha: 0,
-        yPercent: 35,
-        scale: 1.6,
-        rotate: () => gsap.utils.random(-10, 10),
-        duration: 0.55,
+        yPercent: 30,
+        scale: 1.5,
+        rotate: () => gsap.utils.random(-6, 6),
+        duration: 0.6,
         ease: "back.out(2)",
-        stagger: 0.022
+        stagger: 0.09,
+        clearProps: "transform"
       }, 0.25)
       .from(".hero-texto", { autoAlpha: 0, y: 18, duration: 0.7 }, "-=0.3")
       .from(".hero-banner .d-sm-flex", { autoAlpha: 0, y: 18, duration: 0.7 }, "-=0.5");
@@ -52,10 +58,9 @@
     gsap.to(".hero-conteudo", { y: -70, opacity: 0.15, ease: "none", scrollTrigger: { ...rolagemTopo } });
 
     // 3. Faixa amarela desliza para a esquerda conforme a rolagem
-    const trilho = document.querySelector(".faixa-trilho");
-    trilho.innerHTML += trilho.innerHTML; // dobra o conteúdo para nunca sobrar espaço vazio
-    gsap.fromTo(trilho, { xPercent: 0 }, {
-      xPercent: -30,
+    // O trilho é largo o bastante para andar 25% sem sobrar espaço vazio, até em telas grandes
+    gsap.fromTo(".faixa-trilho", { xPercent: 0 }, {
+      xPercent: -25,
       ease: "none",
       scrollTrigger: { trigger: ".faixa", start: "top bottom", end: "bottom top", scrub: 0.6 }
     });
@@ -78,7 +83,8 @@
       start: "top 88%",
       once: true,
       onEnter: lote => gsap.to(lote, {
-        autoAlpha: 1, y: 0, duration: 0.8, ease: "power3.out", stagger: 0.08, overwrite: true
+        autoAlpha: 1, y: 0, duration: 0.8, ease: "power3.out", stagger: 0.08, overwrite: true,
+        clearProps: "all" // ao terminar, remove os estilos da animação (menos camadas para o navegador)
       })
     });
 
@@ -97,16 +103,18 @@
           start: "top 90%",
           once: true,
           onEnter: lote => gsap.to(lote, {
-            autoAlpha: 1, y: 0, duration: 0.8, ease: "power3.out", stagger: 0.12, overwrite: true
+            autoAlpha: 1, y: 0, duration: 0.8, ease: "power3.out", stagger: 0.12, overwrite: true,
+            clearProps: "all"
           })
         });
       } else {
         gsap.fromTo(colunas,
           { autoAlpha: 0, y: 24, scale: 0.97 },
-          { autoAlpha: 1, y: 0, scale: 1, duration: 0.5, ease: "power3.out", stagger: 0.06, overwrite: true }
+          { autoAlpha: 1, y: 0, scale: 1, duration: 0.5, ease: "power3.out", stagger: 0.06, overwrite: true, clearProps: "all" }
         );
+        // O filtro muda a altura da página: recalcula as posições das outras animações
+        ScrollTrigger.refresh();
       }
-      ScrollTrigger.refresh();
     }
 
     animarCards(true);
@@ -149,7 +157,9 @@
     };
   });
 
-  // Recalcula as posições depois que fontes e fotos terminam de carregar
-  document.fonts?.ready.then(() => ScrollTrigger.refresh());
-  window.addEventListener("load", () => ScrollTrigger.refresh());
+  // O ScrollTrigger já recalcula sozinho quando a página termina de carregar ("load").
+  // As fontes do Google podem chegar depois disso e mudar a altura dos textos:
+  document.fonts?.ready.then(() => {
+    if (document.readyState === "complete") ScrollTrigger.refresh();
+  });
 })();
