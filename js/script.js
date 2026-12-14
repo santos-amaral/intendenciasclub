@@ -118,7 +118,7 @@ function renderizarCardapio(categoriaSelecionada = "todos") {
             <span class="preco">${formatarMoeda(produto.preco)}</span>
           </div>
           <p class="card-text flex-grow-1">${produto.descricao}</p>
-          <button type="button" class="btn btn-rancho w-100 mt-2" onclick="adicionarAoPedido(${produto.id}, this)">
+            <button type="button" class="btn btn-rancho w-100 mt-2" onclick="abrirPersonalizacao(${produto.id}, this)">
             <i class="bi bi-plus-lg me-1" aria-hidden="true"></i> Adicionar ao pedido
           </button>
         </div>
@@ -134,9 +134,12 @@ function renderizarCardapio(categoriaSelecionada = "todos") {
 function carregarCarrinho() {
   try {
     const salvo = JSON.parse(localStorage.getItem(CHAVE_CARRINHO)) || [];
-    // Descarta itens de produtos que não existem mais no cardápio
     return salvo.filter(item =>
-      produtos.some(p => p.id === item.id) && Number.isInteger(item.quantidade) && item.quantidade > 0
+      produtos.some(p => p.id === item.id) &&
+      typeof item.chave === "string" &&
+      typeof item.precoUnitario === "number" &&
+      Number.isInteger(item.quantidade) &&
+      item.quantidade > 0
     );
   } catch {
     return [];
@@ -173,28 +176,36 @@ function adicionarAoPedido(idProduto, botao) {
   }
 }
 
-function alterarQuantidade(idProduto, variacao) {
-  const item = carrinho.find(i => i.id === idProduto);
+function alterarQuantidade(chave, variacao) {
+  const item = carrinho.find(i => i.chave === chave);
   if (!item) return;
 
   item.quantidade += variacao;
   if (item.quantidade <= 0) {
-    carrinho = carrinho.filter(i => i.id !== idProduto);
+    carrinho = carrinho.filter(i => i.chave !== chave);
   }
 
   salvarCarrinho();
   renderizarCarrinho();
 }
 
-function removerDoPedido(idProduto) {
-  carrinho = carrinho.filter(i => i.id !== idProduto);
+function removerDoPedido(chave) {
+  carrinho = carrinho.filter(i => i.chave !== chave);
   salvarCarrinho();
   renderizarCarrinho();
 }
 
+function formatarResumoPersonalizacao(item) {
+  const partes = [];
+  if (item.ponto) partes.push(item.ponto);
+  if (item.adicionais?.length) partes.push("+ " + item.adicionais.map(a => a.nome).join(", "));
+  if (item.observacao) partes.push(`Obs: "${item.observacao}"`);
+  return partes.join(" • ");
+}
+
 function renderizarCarrinho() {
   const totalItens = carrinho.reduce((soma, item) => soma + item.quantidade, 0);
-  const totalValor = carrinho.reduce((soma, item) => soma + buscarProduto(item.id).preco * item.quantidade, 0);
+  const totalValor = carrinho.reduce((soma, item) => soma + item.precoUnitario * item.quantidade, 0);
 
   contadorCarrinhoEl.textContent = totalItens;
   botaoCarrinhoEl.setAttribute("aria-label", `Abrir carrinho, ${totalItens} ${totalItens === 1 ? "item" : "itens"}`);
@@ -205,27 +216,33 @@ function renderizarCarrinho() {
 
   carrinhoItensEl.innerHTML = carrinho.map(item => {
     const produto = buscarProduto(item.id);
+    const resumo = formatarResumoPersonalizacao(item);
+    const chaveCodificada = encodeURIComponent(item.chave);
+
     return `
       <li class="item-carrinho">
         <img src="${produto.imagem}" alt="" class="item-carrinho-foto">
         <div class="flex-grow-1">
           <div class="d-flex justify-content-between gap-2">
-            <h3 class="item-carrinho-nome">${produto.nome}</h3>
-            <button type="button" class="btn btn-link item-carrinho-remover" data-acao="remover" data-id="${produto.id}" aria-label="Remover ${produto.nome}">
+            <div>
+              <h3 class="item-carrinho-nome">${produto.nome}</h3>
+              ${resumo ? `<p class="item-carrinho-detalhes">${resumo}</p>` : ""}
+            </div>
+            <button type="button" class="btn btn-link item-carrinho-remover" data-acao="remover" data-chave="${chaveCodificada}" aria-label="Remover ${produto.nome}">
               <i class="bi bi-trash3" aria-hidden="true"></i>
             </button>
           </div>
           <div class="d-flex justify-content-between align-items-center mt-2">
             <div class="quantidade" role="group" aria-label="Quantidade de ${produto.nome}">
-              <button type="button" data-acao="diminuir" data-id="${produto.id}" aria-label="Diminuir quantidade">
+              <button type="button" data-acao="diminuir" data-chave="${chaveCodificada}" aria-label="Diminuir quantidade">
                 <i class="bi bi-dash" aria-hidden="true"></i>
               </button>
               <span>${item.quantidade}</span>
-              <button type="button" data-acao="aumentar" data-id="${produto.id}" aria-label="Aumentar quantidade">
+              <button type="button" data-acao="aumentar" data-chave="${chaveCodificada}" aria-label="Aumentar quantidade">
                 <i class="bi bi-plus" aria-hidden="true"></i>
               </button>
             </div>
-            <strong>${formatarMoeda(produto.preco * item.quantidade)}</strong>
+            <strong>${formatarMoeda(item.precoUnitario * item.quantidade)}</strong>
           </div>
         </div>
       </li>
@@ -238,12 +255,12 @@ carrinhoItensEl.addEventListener("click", evento => {
   const botao = evento.target.closest("button[data-acao]");
   if (!botao) return;
 
-  const id = Number(botao.dataset.id);
+  const chave = decodeURIComponent(botao.dataset.chave);
   const acao = botao.dataset.acao;
 
-  if (acao === "aumentar") alterarQuantidade(id, 1);
-  if (acao === "diminuir") alterarQuantidade(id, -1);
-  if (acao === "remover") removerDoPedido(id);
+  if (acao === "aumentar") alterarQuantidade(chave, 1);
+  if (acao === "diminuir") alterarQuantidade(chave, -1);
+  if (acao === "remover") removerDoPedido(chave);
 });
 
 // Mostra ou esconde o campo de endereço conforme o tipo de recebimento
@@ -292,8 +309,7 @@ formCheckoutEl.addEventListener("submit", evento => {
   const entrega = clienteEntregaEl.value;
   const pagamento = clientePagamentoEl.value;
   const endereco = clienteEnderecoEl.value.trim();
-  const totalValor = carrinho.reduce((soma, item) => soma + buscarProduto(item.id).preco * item.quantidade, 0);
-
+  const totalValor = carrinho.reduce((soma, item) => soma + item.precoUnitario * item.quantidade, 0);
   const pagaEmDinheiro = pagamento === "Dinheiro";
   // Campo vazio ou só "," vira 0 e cai no aviso de valor obrigatório
   const trocoCentavos = emCentavos(Number(clienteTrocoEl.value.replace(",", ".")) || 0);
@@ -312,9 +328,11 @@ formCheckoutEl.addEventListener("submit", evento => {
   if (!nome || (entrega === "Entrega" && !endereco) || erroTroco) return;
 
   const linhasItens = carrinho.map(item => {
-    const p = buscarProduto(item.id);
-    return `• ${item.quantidade}x ${p.nome} (${formatarMoeda(p.preco * item.quantidade)})`;
-  }).join("\n");
+  const p = buscarProduto(item.id);
+  const resumo = formatarResumoPersonalizacao(item);
+  const detalhes = resumo ? ` [${resumo}]` : "";
+  return `• ${item.quantidade}x ${p.nome}${detalhes} (${formatarMoeda(item.precoUnitario * item.quantidade)})`;
+}).join("\n");
 
   const trocoALevar = trocoCentavos - emCentavos(totalValor);
   const linhaTroco = pagaEmDinheiro
@@ -451,6 +469,121 @@ function atualizarStatusLoja() {
   statusEl.textContent = texto;
   statusEl.classList.toggle("fechado", !aberto);
 }
+
+const modalPersonalizarEl = document.getElementById("modalPersonalizar");
+const modalPersonalizar = new bootstrap.Modal(modalPersonalizarEl);
+const formPersonalizarEl = document.getElementById("form-personalizar");
+const modalTituloEl = document.getElementById("modalPersonalizarTitulo");
+const modalDescEl = document.getElementById("modal-lanche-desc");
+const grupoPontoCarneEl = document.getElementById("grupo-ponto-carne");
+const observacaoLancheEl = document.getElementById("observacao-lanche");
+const modalPrecoTotalEl = document.getElementById("modal-preco-total");
+const checkboxesAdicionais = document.querySelectorAll(".check-adicional");
+
+let produtoEmPersonalizacao = null;
+let botaoOrigemPersonalizacao = null;
+
+function calcularPrecoPersonalizado() {
+  if (!produtoEmPersonalizacao) return 0;
+  let total = produtoEmPersonalizacao.preco;
+  checkboxesAdicionais.forEach(chk => {
+    if (chk.checked) total += Number(chk.dataset.preco);
+  });
+  return total;
+}
+
+function atualizarPrecoModal() {
+  modalPrecoTotalEl.textContent = formatarMoeda(calcularPrecoPersonalizado());
+}
+
+checkboxesAdicionais.forEach(chk => {
+  chk.addEventListener("change", atualizarPrecoModal);
+});
+
+function abrirPersonalizacao(idProduto, botao) {
+  const produto = buscarProduto(idProduto);
+  if (!produto) return;
+
+  // Bebidas entram direto sem modal
+  if (produto.categoria === "bebida") {
+    adicionarItemPersonalizado({
+      id: produto.id,
+      ponto: null,
+      adicionais: [],
+      observacao: "",
+      precoUnitario: produto.preco
+    }, botao);
+    return;
+  }
+
+  produtoEmPersonalizacao = produto;
+  botaoOrigemPersonalizacao = botao;
+
+  formPersonalizarEl.reset();
+  modalTituloEl.textContent = produto.nome;
+  modalDescEl.textContent = produto.descricao;
+  grupoPontoCarneEl.classList.toggle("d-none", produto.categoria !== "hamburguer");
+  atualizarPrecoModal();
+
+  modalPersonalizar.show();
+}
+
+function gerarChaveItem({ id, ponto, adicionais, observacao }) {
+  const nomesAdicionais = adicionais.map(a => a.nome).sort().join(",");
+  return `${id}|${ponto || ""}|${nomesAdicionais}|${observacao.toLowerCase()}`;
+}
+
+function adicionarItemPersonalizado(dadosItem, botaoFeedback) {
+  const chave = gerarChaveItem(dadosItem);
+  const existente = carrinho.find(i => i.chave === chave);
+
+  if (existente) {
+    existente.quantidade++;
+  } else {
+    carrinho.push({
+      chave,
+      ...dadosItem,
+      quantidade: 1
+    });
+  }
+
+  carrinhoConfirmadoEl.classList.add("d-none");
+  salvarCarrinho();
+  renderizarCarrinho();
+
+  if (botaoFeedback) {
+    const htmlOriginal = botaoFeedback.innerHTML;
+    botaoFeedback.innerHTML = '<i class="bi bi-check-lg me-1" aria-hidden="true"></i> Adicionado';
+    clearTimeout(botaoFeedback.timer);
+    botaoFeedback.timer = setTimeout(() => {
+      botaoFeedback.innerHTML = htmlOriginal;
+    }, 1200);
+  }
+}
+
+formPersonalizarEl.addEventListener("submit", evento => {
+  evento.preventDefault();
+  if (!produtoEmPersonalizacao) return;
+
+  const pontoSelecionado = produtoEmPersonalizacao.categoria === "hamburguer"
+    ? formPersonalizarEl.querySelector('input[name="pontoCarne"]:checked')?.value || "Ao ponto"
+    : null;
+
+  const adicionaisSelecionados = Array.from(checkboxesAdicionais)
+    .filter(chk => chk.checked)
+    .map(chk => ({ nome: chk.value, preco: Number(chk.dataset.preco) }));
+
+  adicionarItemPersonalizado({
+    id: produtoEmPersonalizacao.id,
+    ponto: pontoSelecionado,
+    adicionais: adicionaisSelecionados,
+    observacao: observacaoLancheEl.value.trim(),
+    precoUnitario: calcularPrecoPersonalizado()
+  }, botaoOrigemPersonalizacao);
+
+  modalPersonalizar.hide();
+});
+
 
 // Inicializa o cardápio e o carrinho ao carregar a página
 renderizarCardapio();
