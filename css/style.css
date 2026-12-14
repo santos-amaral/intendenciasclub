@@ -677,3 +677,51 @@ a:focus-visible,
     top: 0;
   }
 }
+
+/* ===== Modal de Personalização ===== */
+.modal-rancho .modal-content {
+  background-color: var(--campo);
+  border: 2px solid var(--oliva-escuro);
+  border-radius: 0.85rem;
+  overflow: hidden;
+}
+
+.modal-rancho .modal-header {
+  background-color: var(--oliva-escuro);
+  color: #F3EEDC;
+  border-bottom: 3px solid var(--mostarda);
+}
+
+.modal-rancho .btn-close {
+  filter: invert(1) grayscale(1) brightness(2);
+}
+
+.opcao-adicional {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.55rem 0.75rem;
+  background-color: #fff;
+  border: 1px solid var(--linha);
+  border-radius: 0.5rem;
+  cursor: pointer;
+  font-size: 0.95rem;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.opcao-adicional:hover {
+  border-color: var(--oliva);
+  background-color: #F9FAF6;
+}
+
+.opcao-adicional .form-check-input:checked {
+  background-color: var(--oliva-escuro);
+  border-color: var(--oliva-escuro);
+}
+
+.item-carrinho-detalhes {
+  font-size: 0.82rem;
+  color: var(--texto-apoio);
+  margin: 0.2rem 0 0;
+  line-height: 1.35;
+}
