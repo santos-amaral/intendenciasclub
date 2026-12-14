@@ -99,7 +99,7 @@ function renderizarCardapio(categoriaSelecionada = "todos") {
     col.innerHTML = `
       <div class="card h-100 card-produto" tabindex="0" aria-expanded="false">
         <div class="card-img-wrapper">
-          <img src="${produto.imagem}" class="card-img-top" alt="${produto.nome}" loading="lazy">
+          <img src="${produto.imagem}" class="card-img-top" alt="${produto.nome}" loading="lazy" decoding="async">
         </div>
         <div class="ingredientes-box">
           <div class="ingredientes-conteudo">
