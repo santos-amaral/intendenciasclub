@@ -223,6 +223,17 @@
           <input type="text" id="cliente-endereco" class="form-control form-control-sm" placeholder="Rua, número e complemento">
         </div>
 
+        <!-- Só aparece quando o pagamento é em Dinheiro -->
+        <div id="grupo-troco" class="mb-3 d-none">
+          <label for="cliente-troco" class="form-label small fw-semibold mb-1">Troco para</label>
+          <div class="input-group input-group-sm has-validation">
+            <span class="input-group-text">R$</span>
+            <input type="text" id="cliente-troco" class="form-control" inputmode="decimal" placeholder="Ex: 50,00" maxlength="9" autocomplete="off" aria-describedby="troco-ajuda troco-erro">
+            <div id="troco-erro" class="invalid-feedback"></div>
+          </div>
+          <div id="troco-ajuda" class="form-text">Quanto você vai entregar? Use só números e vírgula.</div>
+        </div>
+
         <div class="d-flex justify-content-between align-items-baseline mb-3">
           <span class="fw-semibold">Total</span>
           <strong id="carrinho-total" class="carrinho-total">R$ 0,00</strong>

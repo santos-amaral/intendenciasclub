@@ -69,6 +69,9 @@ const clienteEntregaEl = document.getElementById("cliente-entrega");
 const clientePagamentoEl = document.getElementById("cliente-pagamento");
 const grupoEnderecoEl = document.getElementById("grupo-endereco");
 const clienteEnderecoEl = document.getElementById("cliente-endereco");
+const grupoTrocoEl = document.getElementById("grupo-troco");
+const clienteTrocoEl = document.getElementById("cliente-troco");
+const trocoErroEl = document.getElementById("troco-erro");
 
 const WHATSAPP_LOJA = "5551999999999"; // DDI + DDD + número da lanchonete
 const CHAVE_CARRINHO = "intendencia-carrinho";
@@ -251,6 +254,35 @@ clienteEntregaEl.addEventListener("change", () => {
   if (!precisaEndereco) clienteEnderecoEl.classList.remove("is-invalid");
 });
 
+// ===== Troco (só para pagamento em Dinheiro) =====
+
+// Deixa só números e uma vírgula, com até 2 casas decimais (ex.: "50" ou "50,00")
+function limparValorTroco(texto) {
+  const [inteiro, ...decimais] = texto.replace(/[^\d,]/g, "").split(",");
+  return decimais.length ? `${inteiro},${decimais.join("").slice(0, 2)}` : inteiro;
+}
+
+// "50,5" → 5050 centavos. Em centavos para não errar contas como 24,90 + 32,50.
+function emCentavos(valor) {
+  return Math.round(valor * 100);
+}
+
+clienteTrocoEl.addEventListener("input", () => {
+  const limpo = limparValorTroco(clienteTrocoEl.value);
+  if (limpo !== clienteTrocoEl.value) clienteTrocoEl.value = limpo;
+  clienteTrocoEl.classList.remove("is-invalid");
+});
+
+// Mostra o campo de troco só quando o pagamento é em Dinheiro
+clientePagamentoEl.addEventListener("change", () => {
+  const pagaEmDinheiro = clientePagamentoEl.value === "Dinheiro";
+  grupoTrocoEl.classList.toggle("d-none", !pagaEmDinheiro);
+  if (!pagaEmDinheiro) {
+    clienteTrocoEl.value = "";
+    clienteTrocoEl.classList.remove("is-invalid");
+  }
+});
+
 // Valida os dados, monta o resumo e abre o WhatsApp
 formCheckoutEl.addEventListener("submit", evento => {
   evento.preventDefault();
@@ -260,24 +292,41 @@ formCheckoutEl.addEventListener("submit", evento => {
   const entrega = clienteEntregaEl.value;
   const pagamento = clientePagamentoEl.value;
   const endereco = clienteEnderecoEl.value.trim();
+  const totalValor = carrinho.reduce((soma, item) => soma + buscarProduto(item.id).preco * item.quantidade, 0);
+
+  const pagaEmDinheiro = pagamento === "Dinheiro";
+  // Campo vazio ou só "," vira 0 e cai no aviso de valor obrigatório
+  const trocoCentavos = emCentavos(Number(clienteTrocoEl.value.replace(",", ".")) || 0);
+  let erroTroco = "";
+  if (pagaEmDinheiro && trocoCentavos <= 0) {
+    erroTroco = "Informe quanto você vai entregar ao entregador.";
+  } else if (pagaEmDinheiro && trocoCentavos < emCentavos(totalValor)) {
+    erroTroco = `O valor precisa cobrir o total do pedido (${formatarMoeda(totalValor)}).`;
+  }
 
   clienteNomeEl.classList.toggle("is-invalid", !nome);
   clienteEnderecoEl.classList.toggle("is-invalid", entrega === "Entrega" && !endereco);
+  clienteTrocoEl.classList.toggle("is-invalid", Boolean(erroTroco));
+  trocoErroEl.textContent = erroTroco;
 
-  if (!nome || (entrega === "Entrega" && !endereco)) return;
+  if (!nome || (entrega === "Entrega" && !endereco) || erroTroco) return;
 
   const linhasItens = carrinho.map(item => {
     const p = buscarProduto(item.id);
     return `• ${item.quantidade}x ${p.nome} (${formatarMoeda(p.preco * item.quantidade)})`;
   }).join("\n");
 
-  const totalValor = carrinho.reduce((soma, item) => soma + buscarProduto(item.id).preco * item.quantidade, 0);
+  const trocoALevar = trocoCentavos - emCentavos(totalValor);
+  const linhaTroco = pagaEmDinheiro
+    ? [`*Troco para:* ${formatarMoeda(trocoCentavos / 100)} (${trocoALevar ? `levar ${formatarMoeda(trocoALevar / 100)} de troco` : "sem troco"})`]
+    : [];
 
   const mensagem = [
     `*Novo Pedido - Intendencia's Club*`,
     `*Cliente:* ${nome}`,
     `*Recebimento:* ${entrega}${entrega === "Entrega" ? ` (${endereco})` : ""}`,
     `*Pagamento:* ${pagamento}`,
+    ...linhaTroco,
     ``,
     `*Itens:*`,
     linhasItens,
@@ -292,6 +341,7 @@ formCheckoutEl.addEventListener("submit", evento => {
   salvarCarrinho();
   formCheckoutEl.reset();
   grupoEnderecoEl.classList.add("d-none");
+  grupoTrocoEl.classList.add("d-none");
   renderizarCarrinho();
   carrinhoVazioEl.classList.add("d-none");
   carrinhoConfirmadoEl.classList.remove("d-none");
