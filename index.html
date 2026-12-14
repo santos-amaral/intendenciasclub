@@ -180,6 +180,101 @@
     </div>
   </section>
 
+  <!-- MODAL PERSONALIZAR LANCHE -->
+  <div class="modal fade modal-rancho" id="modalPersonalizar" tabindex="-1" aria-labelledby="modalPersonalizarTitulo" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <div>
+            <span class="badge bg-warning text-dark mb-1">Personalizar pedido</span>
+            <h2 class="modal-title fs-3 mb-0" id="modalPersonalizarTitulo">Nome do Lanche</h2>
+          </div>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+        </div>
+
+        <form id="form-personalizar">
+          <div class="modal-body">
+            <p id="modal-lanche-desc" class="texto-apoio small mb-3"></p>
+
+            <!-- Ponto da carne (exibido apenas para hambúrgueres) -->
+            <div id="grupo-ponto-carne" class="mb-3">
+              <label class="form-label fw-bold text-uppercase small mb-2">Ponto da carne</label>
+              <div class="d-flex flex-wrap gap-2">
+                <input type="radio" class="btn-check" name="pontoCarne" id="ponto-ao-ponto" value="Ao ponto" checked>
+                <label class="btn btn-outline-dark btn-sm rounded-pill px-3" for="ponto-ao-ponto">Ao ponto</label>
+
+                <input type="radio" class="btn-check" name="pontoCarne" id="ponto-bem-passado" value="Bem passado">
+                <label class="btn btn-outline-dark btn-sm rounded-pill px-3" for="ponto-bem-passado">Bem passado</label>
+
+                <input type="radio" class="btn-check" name="pontoCarne" id="ponto-mal-passado" value="Mal passado">
+                <label class="btn btn-outline-dark btn-sm rounded-pill px-3" for="ponto-mal-passado">Mal passado</label>
+              </div>
+            </div>
+
+            <!-- Adicionais pagos -->
+            <div class="mb-3">
+              <label class="form-label fw-bold text-uppercase small mb-2">Turbinar o rancho (opcional)</label>
+              <div id="lista-adicionais" class="d-flex flex-column gap-2">
+                <label class="opcao-adicional">
+                  <span>
+                    <input class="form-check-input me-2 check-adicional" type="checkbox" value="Bacon crocante" data-preco="4.50">
+                    Bacon crocante
+                  </span>
+                  <span class="fw-semibold">+ R$ 4,50</span>
+                </label>
+
+                <label class="opcao-adicional">
+                  <span>
+                    <input class="form-check-input me-2 check-adicional" type="checkbox" value="Cheddar cremoso extra" data-preco="3.50">
+                    Cheddar cremoso extra
+                  </span>
+                  <span class="fw-semibold">+ R$ 3,50</span>
+                </label>
+
+                <label class="opcao-adicional">
+                  <span>
+                    <input class="form-check-input me-2 check-adicional" type="checkbox" value="Hambúrguer extra 160g" data-preco="8.00">
+                    Hambúrguer extra 160g
+                  </span>
+                  <span class="fw-semibold">+ R$ 8,00</span>
+                </label>
+
+                <label class="opcao-adicional">
+                  <span>
+                    <input class="form-check-input me-2 check-adicional" type="checkbox" value="Ovo na chapa" data-preco="2.50">
+                    Ovo na chapa
+                  </span>
+                  <span class="fw-semibold">+ R$ 2,50</span>
+                </label>
+
+                <label class="opcao-adicional">
+                  <span>
+                    <input class="form-check-input me-2 check-adicional" type="checkbox" value="Maionese da casa extra" data-preco="2.00">
+                    Maionese da casa extra
+                  </span>
+                  <span class="fw-semibold">+ R$ 2,00</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Observações livres -->
+            <div>
+              <label for="observacao-lanche" class="form-label fw-bold text-uppercase small mb-1">Observações para a cozinha</label>
+              <input type="text" id="observacao-lanche" class="form-control form-control-sm" maxlength="100" placeholder="Ex: Sem cebola, cortar ao meio...">
+            </div>
+          </div>
+
+          <div class="modal-footer border-0 pt-0">
+            <button type="submit" class="btn btn-warning btn-lg w-100 fw-bold d-flex justify-content-between align-items-center">
+              <span>Adicionar ao pedido</span>
+              <span id="modal-preco-total">R$ 0,00</span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+  
 <!-- CARRINHO (painel lateral) -->
   <div class="offcanvas offcanvas-end carrinho" tabindex="-1" id="carrinhoOffcanvas" aria-labelledby="carrinhoTitulo">
     <div class="offcanvas-header">
