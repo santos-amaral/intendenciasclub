@@ -1,6 +1,3 @@
-import { db } from "./firebase-config.js";
-import { collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
-
 const produtos = [
   {
     id: 1,
@@ -530,8 +527,6 @@ function abrirPersonalizacao(idProduto, botao) {
 
   modalPersonalizar.show();
 }
-
-window.abrirPersonalizacao = abrirPersonalizacao; // ou adicionarAoPedido, conforme o nome que está no seu botão
 
 function gerarChaveItem({ id, ponto, adicionais, observacao }) {
   const nomesAdicionais = adicionais.map(a => a.nome).sort().join(",");
