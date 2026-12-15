@@ -1,3 +1,6 @@
+import { db } from "./firebase-config.js";
+import { collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+
 const produtos = [
   {
     id: 1,
@@ -300,8 +303,8 @@ clientePagamentoEl.addEventListener("change", () => {
   }
 });
 
-// Valida os dados, monta o resumo e abre o WhatsApp
-formCheckoutEl.addEventListener("submit", evento => {
+// Valida os dados, salva no Firestore, monta o resumo e abre o WhatsApp
+formCheckoutEl.addEventListener("submit", async evento => {
   evento.preventDefault();
   if (carrinho.length === 0) return;
 
@@ -311,6 +314,7 @@ formCheckoutEl.addEventListener("submit", evento => {
   const endereco = clienteEnderecoEl.value.trim();
   const totalValor = carrinho.reduce((soma, item) => soma + item.precoUnitario * item.quantidade, 0);
   const pagaEmDinheiro = pagamento === "Dinheiro";
+
   // Campo vazio ou só "," vira 0 e cai no aviso de valor obrigatório
   const trocoCentavos = emCentavos(Number(clienteTrocoEl.value.replace(",", ".")) || 0);
   let erroTroco = "";
@@ -327,42 +331,95 @@ formCheckoutEl.addEventListener("submit", evento => {
 
   if (!nome || (entrega === "Entrega" && !endereco) || erroTroco) return;
 
-  const linhasItens = carrinho.map(item => {
-  const p = buscarProduto(item.id);
-  const resumo = formatarResumoPersonalizacao(item);
-  const detalhes = resumo ? ` [${resumo}]` : "";
-  return `• ${item.quantidade}x ${p.nome}${detalhes} (${formatarMoeda(item.precoUnitario * item.quantidade)})`;
-}).join("\n");
+  const botaoSubmit = formCheckoutEl.querySelector('button[type="submit"]');
+  const htmlOriginalBotao = botaoSubmit ? botaoSubmit.innerHTML : "";
+  if (botaoSubmit) {
+    botaoSubmit.disabled = true;
+    botaoSubmit.innerHTML = '<span class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>Registrando pedido...';
+  }
+
+  const itensEstruturados = carrinho.map(item => {
+    const p = buscarProduto(item.id);
+    return {
+      produtoId: p.id,
+      nome: p.nome,
+      quantidade: item.quantidade,
+      precoUnitario: item.precoUnitario,
+      subtotal: Number((item.precoUnitario * item.quantidade).toFixed(2)),
+      ponto: item.ponto || null,
+      adicionais: item.adicionais ? item.adicionais.map(a => a.nome) : [],
+      observacao: item.observacao || ""
+    };
+  });
 
   const trocoALevar = trocoCentavos - emCentavos(totalValor);
-  const linhaTroco = pagaEmDinheiro
-    ? [`*Troco para:* ${formatarMoeda(trocoCentavos / 100)} (${trocoALevar ? `levar ${formatarMoeda(trocoALevar / 100)} de troco` : "sem troco"})`]
-    : [];
 
-  const mensagem = [
-    `*Novo Pedido - Intendencia's Club*`,
-    `*Cliente:* ${nome}`,
-    `*Recebimento:* ${entrega}${entrega === "Entrega" ? ` (${endereco})` : ""}`,
-    `*Pagamento:* ${pagamento}`,
-    ...linhaTroco,
-    ``,
-    `*Itens:*`,
-    linhasItens,
-    ``,
-    `*Total:* ${formatarMoeda(totalValor)}`
-  ].join("\n");
+  const dadosPedido = {
+    cliente: nome,
+    recebimento: entrega,
+    endereco: entrega === "Entrega" ? endereco : null,
+    pagamento,
+    trocoPara: pagaEmDinheiro ? Number((trocoCentavos / 100).toFixed(2)) : null,
+    trocoALevar: pagaEmDinheiro ? Number((trocoALevar / 100).toFixed(2)) : null,
+    itens: itensEstruturados,
+    total: Number(totalValor.toFixed(2)),
+    status: "recebido",
+    criadoEm: serverTimestamp()
+  };
 
-  const urlWhatsApp = `https://wa.me/${WHATSAPP_LOJA}?text=${encodeURIComponent(mensagem)}`;
-  window.open(urlWhatsApp, "_blank", "noopener");
+  try {
+    const docRef = await addDoc(collection(db, "pedidos"), dadosPedido);
+    const codigoPedido = docRef.id.slice(0, 6).toUpperCase();
 
-  carrinho = [];
-  salvarCarrinho();
-  formCheckoutEl.reset();
-  grupoEnderecoEl.classList.add("d-none");
-  grupoTrocoEl.classList.add("d-none");
-  renderizarCarrinho();
-  carrinhoVazioEl.classList.add("d-none");
-  carrinhoConfirmadoEl.classList.remove("d-none");
+    const linhasItens = carrinho.map(item => {
+      const p = buscarProduto(item.id);
+      const resumo = formatarResumoPersonalizacao(item);
+      const detalhes = resumo ? ` [${resumo}]` : "";
+      return `• ${item.quantidade}x ${p.nome}${detalhes} (${formatarMoeda(item.precoUnitario * item.quantidade)})`;
+    }).join("\n");
+
+    const linhaTroco = pagaEmDinheiro
+      ? [`*Troco para:* ${formatarMoeda(trocoCentavos / 100)} (${trocoALevar ? `levar ${formatarMoeda(trocoALevar / 100)} de troco` : "sem troco"})`]
+      : [];
+
+    const mensagem = [
+      `*Novo Pedido #${codigoPedido} - Intendencia's Club*`,
+      `*Cliente:* ${nome}`,
+      `*Recebimento:* ${entrega}${entrega === "Entrega" ? ` (${endereco})` : ""}`,
+      `*Pagamento:* ${pagamento}`,
+      ...linhaTroco,
+      ``,
+      `*Itens:*`,
+      linhasItens,
+      ``,
+      `*Total:* ${formatarMoeda(totalValor)}`
+    ].join("\n");
+
+    const urlWhatsApp = `https://wa.me/${WHATSAPP_LOJA}?text=${encodeURIComponent(mensagem)}`;
+    window.open(urlWhatsApp, "_blank", "noopener");
+
+    carrinho = [];
+    salvarCarrinho();
+    formCheckoutEl.reset();
+    grupoEnderecoEl.classList.add("d-none");
+    grupoTrocoEl.classList.add("d-none");
+    renderizarCarrinho();
+    carrinhoVazioEl.classList.add("d-none");
+
+    const textoConfirmacaoEl = carrinhoConfirmadoEl.querySelector("p");
+    if (textoConfirmacaoEl) {
+      textoConfirmacaoEl.textContent = `Pedido #${codigoPedido} registrado na nuvem e enviado!`;
+    }
+    carrinhoConfirmadoEl.classList.remove("d-none");
+  } catch (erro) {
+    console.error("Erro ao salvar pedido no Firestore:", erro);
+    alert("Não foi possível registrar o pedido na nuvem. Verifique sua conexão e tente novamente.");
+  } finally {
+    if (botaoSubmit) {
+      botaoSubmit.disabled = false;
+      botaoSubmit.innerHTML = htmlOriginalBotao;
+    }
+  }
 });
 
 // Fecha o menu do celular depois de tocar num link
@@ -528,7 +585,7 @@ function abrirPersonalizacao(idProduto, botao) {
   modalPersonalizar.show();
 }
 
-window.abrirPersonalizacao = abrirPersonalizacao; // ou adicionarAoPedido, conforme o nome que está no seu botão
+window.abrirPersonalizacao = abrirPersonalizacao;
 
 function gerarChaveItem({ id, ponto, adicionais, observacao }) {
   const nomesAdicionais = adicionais.map(a => a.nome).sort().join(",");
