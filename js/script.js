@@ -528,6 +528,8 @@ function abrirPersonalizacao(idProduto, botao) {
   modalPersonalizar.show();
 }
 
+window.abrirPersonalizacao = abrirPersonalizacao; // ou adicionarAoPedido, conforme o nome que está no seu botão
+
 function gerarChaveItem({ id, ponto, adicionais, observacao }) {
   const nomesAdicionais = adicionais.map(a => a.nome).sort().join(",");
   return `${id}|${ponto || ""}|${nomesAdicionais}|${observacao.toLowerCase()}`;
