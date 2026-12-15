@@ -542,31 +542,6 @@ a:focus-visible,
   pointer-events: none;
 }
 
-/* Faixa que desliza com a rolagem */
-.faixa {
-  overflow: hidden;
-  background-color: var(--mostarda);
-  color: var(--carvao);
-  border-bottom: 3px solid var(--oliva-escuro);
-  padding: 0.85rem 0;
-}
-
-.faixa-trilho {
-  display: flex;
-  align-items: center;
-  gap: 1.75rem;
-  width: max-content;
-  font-family: var(--fonte-estencil);
-  font-size: clamp(1.35rem, 2.6vw, 2rem);
-  line-height: 1;
-  white-space: nowrap;
-}
-
-.faixa-trilho .bi {
-  font-size: 0.7em;
-  color: var(--oliva-escuro);
-}
-
 /* Mais respiro na seção do cardápio */
 .secao-cardapio {
   padding-top: clamp(3.5rem, 7vw, 6rem);
