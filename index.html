@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Intendencia's Club - Lanches</title>
+  
+  <!-- Bootstrap 5 CSS (CDN) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  
+  <!-- Bootstrap Icons (CDN) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+  <!-- Google Fonts: Saira Stencil (marca), Barlow Condensed (títulos), Barlow (texto) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&family=Saira+Stencil+One&display=swap" rel="stylesheet">
+
+  <!-- Seu CSS personalizado -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Barra de progresso da rolagem -->
+  <div class="barra-progresso" aria-hidden="true"></div>
+
+  <!-- NAVBAR RESPONSIVA -->
+  <nav class="navbar navbar-expand-lg navbar-dark navbar-rancho sticky-top">
+    <div class="container">
+      <a class="navbar-brand marca" href="#inicio">Intendencia's Club</a>
+      
+      <!-- Botão Hambúrguer (Mobile) -->
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Alternar navegação">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      
+      <!-- Links e Botão do Carrinho -->
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-3">
+          <li class="nav-item">
+            <a class="nav-link active" href="#inicio">Início</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#cardapio">Cardápio</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#contato">Contato</a>
+          </li>
+          <li class="nav-item mt-2 mt-lg-0">
+            <button id="btn-carrinho" class="btn btn-warning fw-semibold position-relative" type="button" data-bs-toggle="offcanvas" data-bs-target="#carrinhoOffcanvas" aria-controls="carrinhoOffcanvas" aria-label="Abrir carrinho, 0 itens">
+              <i class="bi bi-cart3 me-1" aria-hidden="true"></i> Carrinho
+              <span id="contador-carrinho" class="badge rounded-pill bg-danger ms-1">0</span>
+            </button>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- BANNER HERO -->
+  <header id="inicio" class="hero-banner text-white d-flex align-items-center">
+    <div class="hero-fundo" aria-hidden="true"></div>
+    <div class="container py-5 hero-conteudo">
+      <div class="row align-items-center">
+        <div class="col-lg-8">
+          <span id="status-loja" class="status-aberto mb-4 entrada">Aberto para pedidos</span>
+          <h1 class="hero-titulo mb-4 entrada">O rancho reforçado que você respeita.</h1>
+          <p class="hero-texto mb-4 entrada">
+            Hambúrgueres artesanais, prensados clássicos, porções e bebidas geladas preparados na hora no <strong>Intendencia's Club</strong>.
+          </p>
+          <div class="d-grid gap-2 d-sm-flex entrada">
+            <a href="#cardapio" class="btn btn-warning btn-lg px-4 fw-bold">
+              Ver cardápio
+            </a>
+            <a href="#contato" class="btn btn-outline-light btn-lg px-4">
+              Localização e horários
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- FAIXA (desliza conforme a rolagem) -->
+  <div class="faixa" aria-hidden="true">
+    <div class="faixa-trilho">
+      <span>Hambúrguer artesanal</span><i class="bi bi-star-fill"></i>
+      <span>Prensado na chapa</span><i class="bi bi-star-fill"></i>
+      <span>Bebida gelada</span><i class="bi bi-star-fill"></i>
+      <span>Rancho reforçado</span><i class="bi bi-star-fill"></i>
+      <span>Hambúrguer artesanal</span><i class="bi bi-star-fill"></i>
+      <span>Prensado na chapa</span><i class="bi bi-star-fill"></i>
+      <span>Bebida gelada</span><i class="bi bi-star-fill"></i>
+      <span>Rancho reforçado</span><i class="bi bi-star-fill"></i>
+    </div>
+  </div>
+
+ <!-- SEÇÃO DO CARDÁPIO -->
+  <main class="container secao-cardapio">
+    <section id="cardapio" class="pt-3">
+      <div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-end gap-3 mb-4">
+        <div>
+          <h2 class="titulo-secao">Nosso cardápio</h2>
+          <p class="texto-apoio mb-0">Escolha a categoria e monte seu pedido.</p>
+        </div>
+
+        <!-- Filtros de Categoria -->
+        <div class="d-flex flex-wrap gap-2" id="filtros-categoria" role="group" aria-label="Filtrar cardápio por categoria">
+          <button type="button" class="btn btn-warning fw-semibold active rounded-pill px-3" data-categoria="todos" aria-pressed="true">Todos</button>
+          <button type="button" class="btn btn-outline-dark rounded-pill px-3" data-categoria="hamburguer" aria-pressed="false">Hambúrgueres</button>
+          <button type="button" class="btn btn-outline-dark rounded-pill px-3" data-categoria="prensado" aria-pressed="false">Prensados</button>
+          <button type="button" class="btn btn-outline-dark rounded-pill px-3" data-categoria="bebida" aria-pressed="false">Bebidas</button>
+        </div>
+      </div>
+
+      <!-- Grid onde os cards serão injetados via JavaScript -->
+      <div class="row g-4" id="lista-produtos"></div>
+    </section>
+  </main>
+
+  <!-- COMO PEDIR (passo a passo) -->
+  <section class="secao-passos" aria-labelledby="titulo-passos">
+    <div class="container">
+      <h2 id="titulo-passos" class="titulo-secao">Como pedir</h2>
+      <p class="texto-apoio mb-5">Do cardápio ao seu WhatsApp em menos de um minuto.</p>
+
+      <ol class="passos">
+        <li class="passo">
+          <span class="passo-numero" aria-hidden="true">1</span>
+          <h3>Escolha os lanches</h3>
+          <p>Toque num card para ver os ingredientes e adicione o que quiser ao pedido.</p>
+        </li>
+        <li class="passo">
+          <span class="passo-numero" aria-hidden="true">2</span>
+          <h3>Confira o carrinho</h3>
+          <p>Ajuste as quantidades, diga seu nome e escolha retirada ou entrega.</p>
+        </li>
+        <li class="passo">
+          <span class="passo-numero" aria-hidden="true">3</span>
+          <h3>Envie pelo WhatsApp</h3>
+          <p>O resumo do pedido já vai escrito. É só mandar e aguardar o rancho.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- LOCALIZAÇÃO E HORÁRIOS -->
+  <section id="contato" class="secao-contato">
+    <div class="container py-5">
+      <h2 class="titulo-secao mb-4">Localização e horários</h2>
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="info-contato">
+            <i class="bi bi-geo-alt" aria-hidden="true"></i>
+            <div>
+              <h3>Endereço</h3>
+              <p>Rua da Intendência, 120<br>Centro</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="info-contato">
+            <i class="bi bi-clock" aria-hidden="true"></i>
+            <div>
+              <h3>Horário</h3>
+              <p>Terça a domingo<br>18h às 23h30</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="info-contato">
+            <i class="bi bi-whatsapp" aria-hidden="true"></i>
+            <div>
+              <h3>Pedidos</h3>
+              <p>WhatsApp (00) 00000-0000<br>Retirada no balcão ou entrega</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODAL PERSONALIZAR LANCHE -->
+  <div class="modal fade modal-rancho" id="modalPersonalizar" tabindex="-1" aria-labelledby="modalPersonalizarTitulo" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <div>
+            <span class="badge bg-warning text-dark mb-1">Personalizar pedido</span>
+            <h2 class="modal-title fs-3 mb-0" id="modalPersonalizarTitulo">Nome do Lanche</h2>
+          </div>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+        </div>
+
+        <form id="form-personalizar">
+          <div class="modal-body">
+            <p id="modal-lanche-desc" class="texto-apoio small mb-3"></p>
+
+            <!-- Ponto da carne (exibido apenas para hambúrgueres) -->
+            <div id="grupo-ponto-carne" class="mb-3">
+              <label class="form-label fw-bold text-uppercase small mb-2">Ponto da carne</label>
+              <div class="d-flex flex-wrap gap-2">
+                <input type="radio" class="btn-check" name="pontoCarne" id="ponto-ao-ponto" value="Ao ponto" checked>
+                <label class="btn btn-outline-dark btn-sm rounded-pill px-3" for="ponto-ao-ponto">Ao ponto</label>
+
+                <input type="radio" class="btn-check" name="pontoCarne" id="ponto-bem-passado" value="Bem passado">
+                <label class="btn btn-outline-dark btn-sm rounded-pill px-3" for="ponto-bem-passado">Bem passado</label>
+
+                <input type="radio" class="btn-check" name="pontoCarne" id="ponto-mal-passado" value="Mal passado">
+                <label class="btn btn-outline-dark btn-sm rounded-pill px-3" for="ponto-mal-passado">Mal passado</label>
+              </div>
+            </div>
+
+            <!-- Adicionais pagos -->
+            <div class="mb-3">
+              <label class="form-label fw-bold text-uppercase small mb-2">Turbinar o rancho (opcional)</label>
+              <div id="lista-adicionais" class="d-flex flex-column gap-2">
+                <label class="opcao-adicional">
+                  <span>
+                    <input class="form-check-input me-2 check-adicional" type="checkbox" value="Bacon crocante" data-preco="4.50">
+                    Bacon crocante
+                  </span>
+                  <span class="fw-semibold">+ R$ 4,50</span>
+                </label>
+
+                <label class="opcao-adicional">
+                  <span>
+                    <input class="form-check-input me-2 check-adicional" type="checkbox" value="Cheddar cremoso extra" data-preco="3.50">
+                    Cheddar cremoso extra
+                  </span>
+                  <span class="fw-semibold">+ R$ 3,50</span>
+                </label>
+
+                <label class="opcao-adicional">
+                  <span>
+                    <input class="form-check-input me-2 check-adicional" type="checkbox" value="Hambúrguer extra 160g" data-preco="8.00">
+                    Hambúrguer extra 160g
+                  </span>
+                  <span class="fw-semibold">+ R$ 8,00</span>
+                </label>
+
+                <label class="opcao-adicional">
+                  <span>
+                    <input class="form-check-input me-2 check-adicional" type="checkbox" value="Ovo na chapa" data-preco="2.50">
+                    Ovo na chapa
+                  </span>
+                  <span class="fw-semibold">+ R$ 2,50</span>
+                </label>
+
+                <label class="opcao-adicional">
+                  <span>
+                    <input class="form-check-input me-2 check-adicional" type="checkbox" value="Maionese da casa extra" data-preco="2.00">
+                    Maionese da casa extra
+                  </span>
+                  <span class="fw-semibold">+ R$ 2,00</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Observações livres -->
+            <div>
+              <label for="observacao-lanche" class="form-label fw-bold text-uppercase small mb-1">Observações para a cozinha</label>
+              <input type="text" id="observacao-lanche" class="form-control form-control-sm" maxlength="100" placeholder="Ex: Sem cebola, cortar ao meio...">
+            </div>
+          </div>
+
+          <div class="modal-footer border-0 pt-0">
+            <button type="submit" class="btn btn-warning btn-lg w-100 fw-bold d-flex justify-content-between align-items-center">
+              <span>Adicionar ao pedido</span>
+              <span id="modal-preco-total">R$ 0,00</span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+  
+<!-- CARRINHO (painel lateral) -->
+  <div class="offcanvas offcanvas-end carrinho" tabindex="-1" id="carrinhoOffcanvas" aria-labelledby="carrinhoTitulo">
+    <div class="offcanvas-header">
+      <h2 class="offcanvas-title" id="carrinhoTitulo">Seu pedido</h2>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Fechar carrinho"></button>
+    </div>
+    <div class="offcanvas-body d-flex flex-column">
+      <div id="carrinho-confirmado" class="carrinho-aviso d-none" role="status">
+        <i class="bi bi-check-circle-fill" aria-hidden="true"></i>
+        <p class="mb-0">Pedido enviado! Confira o resumo aberto no WhatsApp.</p>
+      </div>
+      <p id="carrinho-vazio" class="texto-apoio">Seu pedido está vazio. Escolha um lanche no cardápio para começar.</p>
+      <ul id="carrinho-itens" class="list-unstyled mb-0 flex-grow-1"></ul>
+
+      <form id="form-checkout" class="carrinho-rodape d-none" novalidate>
+        <div class="mb-2">
+          <label for="cliente-nome" class="form-label small fw-semibold mb-1">Seu nome</label>
+          <input type="text" id="cliente-nome" class="form-control form-control-sm" placeholder="Ex: Sd Silva" required>
+        </div>
+
+        <div class="row g-2 mb-2">
+          <div class="col-6">
+            <label for="cliente-entrega" class="form-label small fw-semibold mb-1">Recebimento</label>
+            <select id="cliente-entrega" class="form-select form-select-sm">
+              <option value="Retirada no balcão">Retirada no balcão</option>
+              <option value="Entrega">Entrega</option>
+            </select>
+          </div>
+          <div class="col-6">
+            <label for="cliente-pagamento" class="form-label small fw-semibold mb-1">Pagamento</label>
+            <select id="cliente-pagamento" class="form-select form-select-sm">
+              <option value="Pix">Pix</option>
+              <option value="Cartão">Cartão</option>
+              <option value="Dinheiro">Dinheiro</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="grupo-endereco" class="mb-3 d-none">
+          <label for="cliente-endereco" class="form-label small fw-semibold mb-1">Endereço para entrega</label>
+          <input type="text" id="cliente-endereco" class="form-control form-control-sm" placeholder="Rua, número e complemento">
+        </div>
+
+        <!-- Só aparece quando o pagamento é em Dinheiro -->
+        <div id="grupo-troco" class="mb-3 d-none">
+          <label for="cliente-troco" class="form-label small fw-semibold mb-1">Troco para</label>
+          <div class="input-group input-group-sm has-validation">
+            <span class="input-group-text">R$</span>
+            <input type="text" id="cliente-troco" class="form-control" inputmode="decimal" placeholder="Ex: 50,00" maxlength="9" autocomplete="off" aria-describedby="troco-ajuda troco-erro">
+            <div id="troco-erro" class="invalid-feedback"></div>
+          </div>
+          <div id="troco-ajuda" class="form-text">Quanto você vai entregar? Use só números e vírgula.</div>
+        </div>
+
+        <div class="d-flex justify-content-between align-items-baseline mb-3">
+          <span class="fw-semibold">Total</span>
+          <strong id="carrinho-total" class="carrinho-total">R$ 0,00</strong>
+        </div>
+
+        <button type="submit" id="btn-finalizar" class="btn btn-warning btn-lg w-100 fw-semibold">
+          <i class="bi bi-whatsapp me-1" aria-hidden="true"></i> Enviar pedido
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <footer class="rodape">
+    <div class="container d-flex flex-column flex-md-row justify-content-between gap-1 py-3">
+      <span>© 2026 Intendencia's Club</span>
+      <span>Projeto acadêmico do SENAI</span>
+    </div>
+  </footer>
+
+  <!-- Bootstrap 5 JS Bundle com Popper (CDN) -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+  
+  <!-- GSAP: animações e efeitos de rolagem (CDN) -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js" integrity="sha384-3vCAhD+a3BOliP3QqjQINn6ZWiZxoqu0WFxX5ZQZgqekDZuSb1mJBrrLMmu94H8f" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js" integrity="sha384-H2WL1iy/jKQQ7MTHU2hskZKNHTYWWD/KgKE1vCNnaWY8An2ESTh23KN/fTp8XS3j" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/SplitText.min.js" integrity="sha384-e98MX/fxZrUXA/6T+aCptryLfHgR2FpEmWxDbbPloHT0Qg79dEXKdLJ/iwD2lzxs" crossorigin="anonymous"></script>
+
+  <!-- Seu JavaScript personalizado -->
+  <script type="module" src="js/script.js"></script>
+  <script src="js/animacoes.js"></script>
+  
+</body>
+</html>
