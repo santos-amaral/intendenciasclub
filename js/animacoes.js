@@ -57,14 +57,6 @@
     gsap.to(".hero-fundo", { yPercent: 10, ease: "none", scrollTrigger: rolagemTopo });
     gsap.to(".hero-conteudo", { y: -70, opacity: 0.15, ease: "none", scrollTrigger: { ...rolagemTopo } });
 
-    // 3. Faixa amarela desliza para a esquerda conforme a rolagem
-    // O trilho é largo o bastante para andar 25% sem sobrar espaço vazio, até em telas grandes
-    gsap.fromTo(".faixa-trilho", { xPercent: 0 }, {
-      xPercent: -25,
-      ease: "none",
-      scrollTrigger: { trigger: ".faixa", start: "top bottom", end: "bottom top", scrub: 0.6 }
-    });
-
     // 4. Títulos, textos e blocos aparecem quando chegam na tela
     const revelar = gsap.utils.toArray([
       ".secao-cardapio .titulo-secao",
