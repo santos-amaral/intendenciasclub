@@ -79,11 +79,17 @@ const trocoErroEl = document.getElementById("troco-erro");
 const WHATSAPP_LOJA = "5551999999999"; // DDI + DDD + número da lanchonete
 const CHAVE_CARRINHO = "intendencia-carrinho";
 
-// Carrinho: lista de { id, quantidade }. Fica salvo no navegador (localStorage).
+// Carrinho: lista de { chave, id, ponto, adicionais, observacao, precoUnitario, quantidade }.
+// Fica salvo no navegador (localStorage).
 let carrinho = carregarCarrinho();
 
 function formatarMoeda(valor) {
   return valor.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+}
+
+// Texto digitado pelo cliente vai para o HTML: sem isto, um "<" na observação quebra o carrinho
+function escaparHTML(texto) {
+  return texto.replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 }
 
 function renderizarCardapio(categoriaSelecionada = "todos") {
@@ -121,7 +127,7 @@ function renderizarCardapio(categoriaSelecionada = "todos") {
             <span class="preco">${formatarMoeda(produto.preco)}</span>
           </div>
           <p class="card-text flex-grow-1">${produto.descricao}</p>
-            <button type="button" class="btn btn-rancho w-100 mt-2" onclick="abrirPersonalizacao(${produto.id}, this)">
+          <button type="button" class="btn btn-rancho w-100 mt-2" onclick="abrirPersonalizacao(${produto.id}, this)">
             <i class="bi bi-plus-lg me-1" aria-hidden="true"></i> Adicionar ao pedido
           </button>
         </div>
@@ -155,28 +161,6 @@ function salvarCarrinho() {
 
 function buscarProduto(id) {
   return produtos.find(p => p.id === id);
-}
-
-function adicionarAoPedido(idProduto, botao) {
-  const item = carrinho.find(i => i.id === idProduto);
-  if (item) {
-    item.quantidade++;
-  } else {
-    carrinho.push({ id: idProduto, quantidade: 1 });
-  }
-
-  carrinhoConfirmadoEl.classList.add("d-none");
-  salvarCarrinho();
-  renderizarCarrinho();
-
-  // Mostra no próprio botão que o item entrou no pedido
-  if (botao) {
-    botao.innerHTML = '<i class="bi bi-check-lg me-1" aria-hidden="true"></i> Adicionado';
-    clearTimeout(botao.timer);
-    botao.timer = setTimeout(() => {
-      botao.innerHTML = '<i class="bi bi-plus-lg me-1" aria-hidden="true"></i> Adicionar ao pedido';
-    }, 1200);
-  }
 }
 
 function alterarQuantidade(chave, variacao) {
@@ -229,7 +213,7 @@ function renderizarCarrinho() {
           <div class="d-flex justify-content-between gap-2">
             <div>
               <h3 class="item-carrinho-nome">${produto.nome}</h3>
-              ${resumo ? `<p class="item-carrinho-detalhes">${resumo}</p>` : ""}
+              ${resumo ? `<p class="item-carrinho-detalhes">${escaparHTML(resumo)}</p>` : ""}
             </div>
             <button type="button" class="btn btn-link item-carrinho-remover" data-acao="remover" data-chave="${chaveCodificada}" aria-label="Remover ${produto.nome}">
               <i class="bi bi-trash3" aria-hidden="true"></i>
@@ -331,11 +315,11 @@ formCheckoutEl.addEventListener("submit", evento => {
   if (!nome || (entrega === "Entrega" && !endereco) || erroTroco) return;
 
   const linhasItens = carrinho.map(item => {
-  const p = buscarProduto(item.id);
-  const resumo = formatarResumoPersonalizacao(item);
-  const detalhes = resumo ? ` [${resumo}]` : "";
-  return `• ${item.quantidade}x ${p.nome}${detalhes} (${formatarMoeda(item.precoUnitario * item.quantidade)})`;
-}).join("\n");
+    const p = buscarProduto(item.id);
+    const resumo = formatarResumoPersonalizacao(item);
+    const detalhes = resumo ? ` [${resumo}]` : "";
+    return `• ${item.quantidade}x ${p.nome}${detalhes} (${formatarMoeda(item.precoUnitario * item.quantidade)})`;
+  }).join("\n");
 
   const trocoALevar = trocoCentavos - emCentavos(totalValor);
   const linhaTroco = pagaEmDinheiro
@@ -531,7 +515,8 @@ function abrirPersonalizacao(idProduto, botao) {
   modalPersonalizar.show();
 }
 
-window.abrirPersonalizacao = abrirPersonalizacao; // ou adicionarAoPedido, conforme o nome que está no seu botão
+// O script é um module: o onclick="abrirPersonalizacao(...)" dos cards só enxerga o que está no window
+window.abrirPersonalizacao = abrirPersonalizacao;
 
 function gerarChaveItem({ id, ponto, adicionais, observacao }) {
   const nomesAdicionais = adicionais.map(a => a.nome).sort().join(",");
@@ -556,12 +541,13 @@ function adicionarItemPersonalizado(dadosItem, botaoFeedback) {
   salvarCarrinho();
   renderizarCarrinho();
 
+  // Mostra no próprio botão que o item entrou no pedido.
+  // Texto de volta fixo: guardar o innerHTML atual pegaria "Adicionado" num segundo clique rápido e o botão ficaria preso nele.
   if (botaoFeedback) {
-    const htmlOriginal = botaoFeedback.innerHTML;
     botaoFeedback.innerHTML = '<i class="bi bi-check-lg me-1" aria-hidden="true"></i> Adicionado';
     clearTimeout(botaoFeedback.timer);
     botaoFeedback.timer = setTimeout(() => {
-      botaoFeedback.innerHTML = htmlOriginal;
+      botaoFeedback.innerHTML = '<i class="bi bi-plus-lg me-1" aria-hidden="true"></i> Adicionar ao pedido';
     }, 1200);
   }
 }

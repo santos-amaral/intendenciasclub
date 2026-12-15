@@ -57,7 +57,7 @@
     gsap.to(".hero-fundo", { yPercent: 10, ease: "none", scrollTrigger: rolagemTopo });
     gsap.to(".hero-conteudo", { y: -70, opacity: 0.15, ease: "none", scrollTrigger: { ...rolagemTopo } });
 
-    // 4. Títulos, textos e blocos aparecem quando chegam na tela
+    // 3. Títulos, textos e blocos aparecem quando chegam na tela
     const revelar = gsap.utils.toArray([
       ".secao-cardapio .titulo-secao",
       ".secao-cardapio .texto-apoio",
@@ -80,7 +80,7 @@
       })
     });
 
-    // 5. Cards do cardápio: entram em sequência na rolagem e de novo ao trocar o filtro
+    // 4. Cards do cardápio: entram em sequência na rolagem e de novo ao trocar o filtro
     const lista = document.getElementById("lista-produtos");
     let gatilhosCards = [];
 
@@ -114,7 +114,7 @@
     const observaCards = new MutationObserver(() => animarCards(false));
     observaCards.observe(lista, { childList: true });
 
-    // 6. Como pedir: a linha entre os passos é desenhada pela rolagem e os números "saltam"
+    // 5. Como pedir: a linha entre os passos é desenhada pela rolagem e os números "saltam"
     gsap.fromTo(".passos", { "--progresso-linha": 0 }, {
       "--progresso-linha": 1,
       ease: "none",
@@ -128,7 +128,7 @@
       scrollTrigger: { trigger: ".passos", start: "top 80%", once: true }
     });
 
-    // 7. Contador do carrinho "pula" quando entra um item
+    // 6. Contador do carrinho "pula" quando entra um item
     const contador = document.getElementById("contador-carrinho");
     let ultimoTotal = Number(contador.textContent);
     const observaContador = new MutationObserver(() => {
