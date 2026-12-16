@@ -11,16 +11,20 @@ O **Intendencia's Club** é uma aplicação web responsiva de cardápio digital 
 - **Instituição:** SENAI
 - **Data de Entrega:** 17 de dezembro de 2026
 - **Autores:** Léo & G. Santos
+- **Endereço:** Av. Sertório, 473 – Bairro Navegantes, Porto Alegre - RS, CEP 91020-001
+- **Horário:** Terça a domingo, das 18h às 23h30
 
 ---
 
 ## ✨ Funcionalidades
 
-- **Cardápio Interativo com Filtros:** Navegação dinâmica entre categorias (*Todos*, *Hambúrgueres*, *Prensados* e *Bebidas*).
+- **Cardápio Interativo com Filtros:** Navegação dinâmica entre categorias (*Todos*, *Hambúrgueres*, *Prensados*, *Bebidas* e *Sobremesas*).
+- **Disponibilidade de Produtos:** Produtos indisponíveis são exibidos com a compra bloqueada. A cachaça permanece fora do carrinho por motivos de segurança e responsabilidade.
 - **Destaque e Ingredientes Completos:** Ao selecionar um item, a imagem recebe destaque com zoom suave, os demais cards são ofuscados e uma gaveta exibe a lista completa de ingredientes.
 - **Personalização de Pedidos e Checkout Completo:** Modal para escolha do ponto da carne, adicionais pagos e observações, além de cálculo automático de troco para pagamentos em dinheiro.
 - **Carrinho de Compras Persistente:** Painel lateral (*Offcanvas*) com adição/remoção de itens, controle de quantidades, cálculo automático do valor total e salvamento local via `localStorage`.
 - **Registro de Pedidos na Nuvem (Cloud Firestore):** Ao finalizar o checkout, o pedido completo (itens personalizados, forma de recebimento, pagamento, troco e carimbo de data/hora) é gravado em tempo real na coleção `pedidos` do **Firebase Cloud Firestore**, gerando um código único de identificação antes de encaminhar o resumo para o WhatsApp.
+- **Localização e Contato:** Informações de endereço, horário e pedidos organizadas em uma coluna lateral, acompanhadas de um mapa incorporado do Google Maps.
 - **Animações e Acessibilidade:** Efeitos de entrada e rolagem implementados com **GSAP**, respeitando automaticamente a configuração de movimento reduzido do sistema operacional (`prefers-reduced-motion`), além de suporte completo à navegação por teclado (`focus-visible`).
 - **Design Responsivo:** Interface adaptada para dispositivos móveis, tablets e desktops.
 
@@ -45,6 +49,8 @@ intendenciasclub/
 ├── index.html              # Estrutura principal da página, cardápio, modal e painel do carrinho
 ├── README.md               # Documentação do projeto
 ├── LICENSE                 # Licença do repositório
+├── assets/
+│   └── cardapio/           # Fotos locais dos produtos em formato JPEG (.jpg)
 ├── css/
 │   └── style.css           # Identidade visual, variáveis de tema e responsividade
 └── js/
