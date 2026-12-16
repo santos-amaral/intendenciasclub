@@ -55,6 +55,42 @@ const produtos = [
     descricao: "Suco natural espremido na hora, servido com gelo.",
     ingredientes: ["100% suco de laranja pera natural", "Espremido na hora sem conservantes", "Sem adição de açúcar (açúcar ou adoçante à parte)", "Servido com cubos de gelo"],
     imagem: "https://images.unsplash.com/photo-1613478223719-2ab802602423?auto=format&fit=crop&w=600&q=80"
+  },
+  {
+    id: 7,
+    nome: "PDA Burguer",
+    categoria: "hamburguer",
+    preco: 32.50,
+    descricao: "Aquele burguer após 30 horas de PDA ininterruptas.",
+    ingredientes: ["Pão brioche", "2 hambúrgueres bovinos de 140g", "Maionese caseira", "Molho barbecue"],
+    imagem: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=600&q=80"
+  },
+  {
+    id: 8,
+    nome: "Suco de Gandola",
+    categoria: "bebida",
+    preco: 7.00,
+    descricao: "Ideal para reposição de eletrólitos após marcha de 16km.",
+    ingredientes: ["Bebida rica em sódio, cloreto, potássio, cálcio, magnésio, fósforo e bicarbonato"],
+    imagem: "https://images.unsplash.com/photo-1613478223719-2ab802602423?auto=format&fit=crop&w=600&q=80"
+  },
+  {
+    id: 9,
+    nome: "XIS SALADA",
+    categoria: "prensado",
+    preco: 26.90,
+    descricao: "Ideal para pedir no serviço do Soutil.",
+    ingredientes: ["Pão de xis", "Carne", "Alface", "Tomate", "Ovo frito", "Maionese"],
+    imagem: "https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&w=600&q=80"
+  },
+  {
+    id: 10,
+    nome: "Diabo Verde",
+    categoria: "bebida",
+    preco: 12.50,
+    descricao: "Ideal para guarda-sem-tora e para pré TAF.",
+    ingredientes: ["Bebida rica em cafeína"],
+    imagem: "https://images.unsplash.com/photo-1622483767028-3f66f32aef97?auto=format&fit=crop&w=600&q=80"
   }
 ];
 
