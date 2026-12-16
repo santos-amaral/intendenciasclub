@@ -94,6 +94,32 @@ const produtos = [
   }
 ];
 
+const imagensCardapio = {
+  1: "./assets/cardapio/x-intendencia-classico.jpg",
+  2: "./assets/cardapio/duplo-rancho-bacon.jpg",
+  3: "./assets/cardapio/prensado-completo-da-guarda.jpg",
+  4: "./assets/cardapio/prensado-frango-catupiry.jpg",
+  5: "./assets/cardapio/refrigerante-lata-350ml.jpg",
+  6: "./assets/cardapio/suco-natural-de-laranja-500ml.jpg",
+  7: "./assets/cardapio/pda-burguer.jpg",
+  8: "./assets/cardapio/suco-de-gandola.jpg",
+  9: "./assets/cardapio/xis-salada.jpg",
+  10: "./assets/cardapio/diabo-verde.jpg"
+};
+
+function obterImagemProduto(produto) {
+  return imagensCardapio[produto.id] || produto.imagem;
+}
+
+document.addEventListener("error", (event) => {
+  const imagem = event.target;
+  if (!(imagem instanceof HTMLImageElement) || !imagem.dataset.fallback) return;
+
+  const imagemFallback = imagem.dataset.fallback;
+  delete imagem.dataset.fallback;
+  imagem.src = imagemFallback;
+}, true);
+
 const listaProdutosEl = document.getElementById("lista-produtos");
 const botoesFiltro = document.querySelectorAll("#filtros-categoria button");
 const contadorCarrinhoEl = document.getElementById("contador-carrinho");
@@ -141,7 +167,7 @@ function renderizarCardapio(categoriaSelecionada = "todos") {
     col.innerHTML = `
       <div class="card h-100 card-produto" tabindex="0" aria-expanded="false">
         <div class="card-img-wrapper">
-          <img src="${produto.imagem}" class="card-img-top" alt="${produto.nome}" loading="lazy" decoding="async">
+          <img src="${obterImagemProduto(produto)}" data-fallback="${produto.imagem}" class="card-img-top" alt="${produto.nome}" loading="lazy" decoding="async">
         </div>
         <div class="ingredientes-box">
           <div class="ingredientes-conteudo">
@@ -260,7 +286,7 @@ function renderizarCarrinho() {
 
     return `
       <li class="item-carrinho">
-        <img src="${produto.imagem}" alt="" class="item-carrinho-foto">
+        <img src="${obterImagemProduto(produto)}" data-fallback="${produto.imagem}" alt="" class="item-carrinho-foto">
         <div class="flex-grow-1">
           <div class="d-flex justify-content-between gap-2">
             <div>
