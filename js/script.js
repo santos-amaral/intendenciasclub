@@ -91,6 +91,26 @@ const produtos = [
     descricao: "Ideal para guarda-sem-tora e para pré TAF.",
     ingredientes: ["Bebida rica em cafeína"],
     imagem: "https://images.unsplash.com/photo-1622483767028-3f66f32aef97?auto=format&fit=crop&w=600&q=80"
+  },
+  {
+    id: 11,
+    nome: "Chocolate meio amargo",
+    categoria: "sobremesa",
+    preco: 4.50,
+    disponivel: true,
+    descricao: "A salvação do segundo horário.",
+    ingredientes: ["60% cacau", "Alto teor de açúcar"],
+    imagem: "https://images.unsplash.com/photo-1548907040-4d42eba2bb59?auto=format&fit=crop&w=600&q=80"
+  },
+  {
+    id: 12,
+    nome: "Cachaça",
+    categoria: "sobremesa",
+    preco: null,
+    disponivel: false,
+    descricao: "A salvação do CAMPO BÁSICO.",
+    ingredientes: ["INDISPONÍVEL POR TEMPO INDETERMINADO"],
+    imagem: "https://images.unsplash.com/photo-1569529465841-dfecdab7503b?auto=format&fit=crop&w=600&q=80"
   }
 ];
 
@@ -104,7 +124,9 @@ const imagensCardapio = {
   7: "./assets/cardapio/pda-burguer.jpg",
   8: "./assets/cardapio/suco-de-gandola.jpg",
   9: "./assets/cardapio/xis-salada.jpg",
-  10: "./assets/cardapio/diabo-verde.jpg"
+  10: "./assets/cardapio/diabo-verde.jpg",
+  11: "./assets/cardapio/chocolate-meio-amargo.jpg",
+  12: "./assets/cardapio/cachaca.jpg"
 };
 
 function obterImagemProduto(produto) {
@@ -163,6 +185,16 @@ function renderizarCardapio(categoriaSelecionada = "todos") {
     const listaIngredientesHTML = produto.ingredientes
       .map(ingrediente => `<li>${ingrediente}</li>`)
       .join("");
+    const precoHTML = produto.preco !== null
+      ? `<span class="preco">${formatarMoeda(produto.preco)}</span>`
+      : "";
+    const botaoHTML = produto.disponivel === false
+      ? `<button type="button" class="btn btn-secondary w-100 mt-2" disabled>
+            <i class="bi bi-x-circle me-1" aria-hidden="true"></i> Indisponível
+          </button>`
+      : `<button type="button" class="btn btn-rancho w-100 mt-2" onclick="abrirPersonalizacao(${produto.id}, this)">
+            <i class="bi bi-plus-lg me-1" aria-hidden="true"></i> Adicionar ao pedido
+          </button>`;
 
     col.innerHTML = `
       <div class="card h-100 card-produto" tabindex="0" aria-expanded="false">
@@ -180,12 +212,10 @@ function renderizarCardapio(categoriaSelecionada = "todos") {
         <div class="card-body d-flex flex-column p-4">
           <div class="d-flex justify-content-between align-items-start gap-3 mb-2">
             <h3 class="card-title mb-0">${produto.nome}</h3>
-            <span class="preco">${formatarMoeda(produto.preco)}</span>
+            ${precoHTML}
           </div>
           <p class="card-text flex-grow-1">${produto.descricao}</p>
-            <button type="button" class="btn btn-rancho w-100 mt-2" onclick="abrirPersonalizacao(${produto.id}, this)">
-            <i class="bi bi-plus-lg me-1" aria-hidden="true"></i> Adicionar ao pedido
-          </button>
+          ${botaoHTML}
         </div>
       </div>
     `;
@@ -201,6 +231,7 @@ function carregarCarrinho() {
     const salvo = JSON.parse(localStorage.getItem(CHAVE_CARRINHO)) || [];
     return salvo.filter(item =>
       produtos.some(p => p.id === item.id) &&
+      produtos.find(p => p.id === item.id)?.disponivel !== false &&
       typeof item.chave === "string" &&
       typeof item.precoUnitario === "number" &&
       Number.isInteger(item.quantidade) &&
@@ -621,10 +652,10 @@ checkboxesAdicionais.forEach(chk => {
 
 function abrirPersonalizacao(idProduto, botao) {
   const produto = buscarProduto(idProduto);
-  if (!produto) return;
+  if (!produto || produto.disponivel === false) return;
 
-  // Bebidas entram direto sem modal
-  if (produto.categoria === "bebida") {
+  // Bebidas e sobremesas disponíveis entram direto sem modal
+  if (produto.categoria === "bebida" || produto.categoria === "sobremesa") {
     adicionarItemPersonalizado({
       id: produto.id,
       ponto: null,
@@ -655,6 +686,9 @@ function gerarChaveItem({ id, ponto, adicionais, observacao }) {
 }
 
 function adicionarItemPersonalizado(dadosItem, botaoFeedback) {
+  const produto = buscarProduto(dadosItem.id);
+  if (!produto || produto.disponivel === false) return;
+
   const chave = gerarChaveItem(dadosItem);
   const existente = carrinho.find(i => i.chave === chave);
 

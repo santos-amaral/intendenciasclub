@@ -14,5 +14,7 @@ Coloque as fotos nesta pasta usando os nomes exatos abaixo. O JavaScript associa
 | Suco de Gandola | `suco-de-gandola.jpg` |
 | XIS SALADA | `xis-salada.jpg` |
 | Diabo Verde | `diabo-verde.jpg` |
+| Chocolate meio amargo | `chocolate-meio-amargo.jpg` |
+| Cachaca | `cachaca.jpg` |
 
 As imagens devem estar em formato JPEG e manter a extensao `.jpg`. Enquanto um arquivo nao estiver na pasta, o cardapio continua exibindo a imagem anterior como alternativa. A associacao fica centralizada no mapa `imagensCardapio` em `js/script.js`.
