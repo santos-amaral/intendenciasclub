@@ -52,3 +52,31 @@ intendenciasclub/
     ├── script.js           # Lógica do cardápio, personalização, carrinho e gravação de pedidos
     └── animacoes.js        # Animações e efeitos de rolagem com GSAP
 ```
+
+---
+
+## 🧪 Testes E2E com Cypress
+
+Os testes automatizados verificam os filtros do cardápio, o destaque dos cards e a inclusão de um lanche personalizado no carrinho. Eles não finalizam o checkout nem gravam pedidos no Firestore.
+
+1. Instale as dependências:
+
+   ```bash
+   npm install
+   ```
+
+2. Execute os testes no terminal:
+
+   ```bash
+   npm run test:e2e
+   ```
+
+3. Para abrir a interface interativa do Cypress:
+
+   ```bash
+   npm run start:test
+   ```
+
+   Em outro terminal, execute `npm run cypress:open` e selecione o teste em `cypress/e2e`.
+
+O site carrega algumas bibliotecas por CDN, então é necessária conexão com a internet durante os testes.
